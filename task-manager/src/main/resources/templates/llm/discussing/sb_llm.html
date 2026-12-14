@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+>
+<head>
+    <meta charset="utf-8"/>
+    <title>Управление задачами</title>
+</head>
+<div class="parent">
+    <div class="child">
+        <div class="child1">
+            <button id="helloButton">Здравствуйте! Что у Вас за вопрос?</button>
+        </div>
+        <div class="child1">
+            <input type="text" name="username">
+        </div>
+    </div>
+    <br>
+    <br>
+    <br>
+    <div class="child">
+        <div id="output_sql" hidden></div>
+    </div>
+    <div class="child">
+        <div id="output_security" hidden></div>
+    </div>
+    <br>
+    <br>
+    <div class="child">
+        <button type="button" id="mysql" hidden>MySql</button>
+        <button type="button" id="postgresql" hidden>PostgreSql</button>
+        <button type="button" id="oracle" hidden>Oracle</button>
+        <button type="button" id="other" hidden>Иная БД</button>
+    </div>
+    <div class="child">
+        <button type="button" id="highrate" hidden>Высокая степень</button>
+        <button type="button" id="middlerate" hidden>Cредняя степень</button>
+        <button type="button" id="lowrate" hidden>Низкая степень</button>
+    </div>
+    <br>
+    <br>
+    <div class="child">
+        <div id="output_sql_recom" hidden></div>
+    </div>
+    <div class="child">
+        <div id="output_security_recom" hidden></div>
+    </div>
+    <br>
+    <br>
+    <br>
+    <div class="child">
+        <button type="button" id="entities_qst" hidden>Сколько в программе будет Entities?</button>
+    </div>
+    <br>
+    <br>
+    <div class="child">
+        <button type="button" id="lessThan4" hidden>4 и менее</button>
+        <button type="button" id="moreThan4" hidden>4-10</button>
+        <button type="button" id="moreThan10" hidden>10 и более</button>
+    </div>
+    <br>
+    <br>
+    <div class="child">
+        <div id="output_entities_recom" hidden></div>
+    </div>
+    <br>
+    <br>
+    <div class="child">
+        <div id="output_bye" hidden></div>
+    </div>
+    <br>
+    <br>
+    <div class="child">
+        <form action="/tasks" method="get">
+            <button type="submit" id="tasksList">К Списку задач</button>
+        </form>
+    </div>
+</div>
+<script>
+    const output_sql = document.querySelector("#output_sql");
+
+    const input = document.querySelector('input[type="text"]');
+    input.addEventListener("keyup", handleKey);
+
+    function handleKey(e) {
+    if(e.target.value.includes('sql')){
+    output_sql.hidden=false;
+    output_sql.textContent = `Какую базу данных будeте использовать?`;
+    document.querySelector('button[id="mysql"]').hidden = false;
+    document.querySelector('button[id="postgresql"]').hidden = false;
+    document.querySelector('button[id="oracle"]').hidden = false;
+    document.querySelector('button[id="other"]').hidden = false;
+    const button_mysql = document.querySelector("#mysql");
+    const button_postgresql = document.querySelector("#postgresql");
+    const button_oracle = document.querySelector("#oracle");
+    const button_other = document.querySelector("#other");
+
+    button_mysql.addEventListener("click", handleClickMySql);
+    button_postgresql.addEventListener("click", handleClickPostgreSql);
+    button_oracle.addEventListener("click", handleClickOracle);
+    button_other.addEventListener("click", handleClickOther);
+    const output_sql_recom = document.getElementById("output_sql_recom");
+
+    function handleClickMySql(e) {
+    output_sql_recom.hidden=false;
+    output_sql_recom.textContent = `Flyway для БД- для версионирования БД и управления миграциями.https://www.geeksforgeeks.org/springboot/spring-boot-flyway-database/\n`;
+    nextQuestion(e);
+    }
+    function handleClickPostgreSql(e) {
+    output_sql_recom.hidden=false;
+    output_sql_recom.textContent = `Flyway для БД- для версионирования БД и управления миграциями.https://habr.com/ru/companies/otus/articles/506788/\n`;
+    nextQuestion(e);
+    }
+    function handleClickOracle(e) {
+    output_sql_recom.hidden=false;
+    output_sql_recom.textContent = `Flyway для БД- для версионирования БД и управления миграциями.https://dev.to/dband-drm/deploy-to-oracle-with-drm-cli-flyway-a-step-by-step-guide-27go`;
+    nextQuestion(e);
+    }
+    function handleClickOther(e) {
+    output_sql_recom.hidden=false;
+    output_sql_recom.textContent = `Flyway для БД- для версионирования БД и управления миграциями`;
+    nextQuestion(e);}}
+
+    else if(e.target.value.includes('security')){
+    const output_security = document.getElementById("output_security");
+    output_security.hidden=false;
+    output_security.textContent = `Насколько конфиденциально чувствительна информация?`;
+    document.querySelector('button[id="highrate"]').hidden = false;
+    document.querySelector('button[id="middlerate"]').hidden = false;
+    document.querySelector('button[id="lowrate"]').hidden = false;
+    highrate.addEventListener("click", handleClickHigh);
+    middlerate.addEventListener("click", handleClickMiddle);
+    lowrate.addEventListener("click", handleClickLow);
+    const output_security_recom = document.getElementById("output_security_recom");
+
+    function handleClickHigh(e) {
+    output_security_recom.hidden=false;
+    output_security_recom.textContent = `Spring Security. Рекомендуется хранение пароля в шифрованном формате`;
+    nextQuestion(e);
+    }
+     function handleClickMiddle(e) {
+    output_security_recom.hidden=false;
+    output_security_recom.textContent = `Spring Security. Рекомендуется хранение пароля в шифрованном формате`;
+    nextQuestion(e);
+    }
+    function handleClickLow(e) {
+    output_security_recom.hidden=false;
+    output_security_recom.textContent = `Spring Security. Рекоммендуется хранение пароля в нешифрованном формате`;
+    nextQuestion(e);
+    }
+    }}
+
+    function nextQuestion(e){
+    const entities_qst = document.getElementById("entities_qst");
+    entities_qst.hidden=false;
+    document.querySelector('button[id="lessThan4"]').hidden =false;
+    document.querySelector('button[id="moreThan4"]').hidden = false;
+    document.querySelector('button[id="moreThan10"]').hidden = false;
+    }
+
+    const button_entities_qst= document.querySelector("#entities_qst")
+    const button_lessThan4 = document.querySelector("#lessThan4");
+    const button_moreThan4 = document.querySelector("#moreThan4");
+    const button_moreThan10= document.querySelector("#moreThan10");
+
+    button_lessThan4 .addEventListener("click", handleClickLessThan4);
+    button_moreThan4 .addEventListener("click", handleClickMoreThan4);
+    button_moreThan10.addEventListener("click", handleClickMoreThan10);
+    const output_entities_recom = document.getElementById("output_entities_recom");
+
+    function lastAction(e) {
+    const output_bye = document.getElementById("output_bye");
+    output_bye.hidden=false;
+    output_bye.textContent  = `Успехов!`;
+    }
+    function handleClickMoreThan4(e) {
+    output_entities_recom.hidden=false;
+    output_entities_recom.textContent = `Рекоммендуется REST API либо MVC+Hibernate`;
+    lastAction();
+    }
+    function handleClickLessThan4(e) {
+    output_entities_recom.hidden=false;
+    output_entities_recom.textContent = `Рекоммендуется REST API либо MVC+Hibernate`;
+    lastAction();
+    }
+    function handleClickMoreThan10(e) {
+    output_entities_recom.hidden=false;
+    output_entities_recom.textContent = `Рекоммендуется Spring Data Rest`;
+    lastAction(e);
+    }
+</script>
+<style>
+    .parent {
+text-align: center;
+}
+.child {
+display: inline-block;
+
+}
+.child1 {
+display: inline-block;
+}
+
+     button{
+                        width: 180px;
+                        height: 45px;
+                        border-radius: 10px;
+                        fx-border-color:rgb(255,255,153);
+                        }
+    input{
+                        width: 180px;
+<!--                        padding: 12px 12px;-->
+                        line-height: 40px;
+                        border-radius: 10px;
+                        fx-border-color:rgb(255,255,153);
+                        }
+</style>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+
+<body>
+<div class="parent">
+    <div align="center">
+        <div class="child">
+            <h1>Выберите исполнителя</h1>
+        </div>
+        <div class="child">
+            <!--            <form th:action="@{'/employee/save/task/'+${task.uuid}}" th:object="${task}" method="post">-->
+            <body>
+            <table id="tasks_table" border="1px solid black;" width="800px">
+                <thead>
+                <tr>
+                    <th>Идентификационный номер</th>
+                    <th>Фамилия</th>
+                    <th>Имя</th>
+                    <th>Отчество</th>
+                    <th>Должность</th>
+                    <th>Задачи</th>
+                    <th>Дополнительная информация</th>
+                    <th>Добавить</th>
+                </tr>
+                </thead>
+           <col width="12.5%">
+                             <col width="12.5%">
+	              <col width="12.5%">
+                             <col width="12.5%">
+	              <col width="12.5%">
+                             <col width="12.5%">
+	              <col width="12.5%">
+                             <col width="12.5%">
+                <body>
+
+                <tr th:each="employee : ${setOfEmployees}">
+                    <td th:text="${employee.id}">Идентификационный номер</td>
+                    <td th:text="${employee.surname}">Фамилия</td>
+                    <td th:text="${employee.name}">Имя</td>
+                    <td th:text="${employee.middleName}">Отчество</td>
+                    <td th:text="${employee.position}">Должность</td>
+                    <td>
+                        <a th:href="@{'/employee/'+${employee.id}+'/tasks'}">Задачи</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    </td>
+                    <td>
+                        <a th:href="@{'/empinformation/empinformation/'+${employee.id}}">Доп. информация</a>
+                    </td>
+                    <td>
+                        <a th:href="@{'/task/save/new/employee/'+${employee.id}}">Добавить</a>
+                    </td>
+
+                </tr>
+                </body>
+            </table>
+            </body>
+        </div>
+        <br><br>
+        <div class="child">
+            <form action="/start" method="get">
+                <button type="submit" id="toStart">К Началу</button>
+            </form>
+        </div>
+
+<!--        <script>-->
+<!--            sortedChildren.sort((a, b) => a.textContent.localeCompare(b.textContent));-->
+<!--        </script>-->
+
+    </div>
+
+
+    <style>
+        .parent{
+   text-align: center;
+       border: 4px solid #B0C4DE;
+   border-radius: 10px;
+   margin: 25px;
+   padding: 10px;
+   position:relative;
+   }
+       #save, button {
+   width: 180px;
+   height: 40px;
+   border-radius: 10px;
+   fx-border-color:rgb(255,255,153);
+   font-size: 14px;
+   }
+    </style>
+</div>
+</body>
+</html>

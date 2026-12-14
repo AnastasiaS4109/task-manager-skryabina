@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" >
+<div class="parent">
+    <div class="child">
+        <div class="child1">
+            <button id="disability">Здравствуйте! Вы инвалид?</button>
+        </div>
+        <br>
+        <br>
+        <div class="child1">
+            <button id="yes">Да</button>
+            <br>
+            <br>
+            <form th:action="@{/choose/role}" method="post">
+                <button id="no">Нет</button>
+            </form>
+        </div>
+        <br>
+        <br>
+        <div class="child1">
+                <button id="medSupervisor" hidden>Позвоните, пожалуйста, по номеру 8-800-9=335-08-03. Медицинского куратор Вам позвонит, Вас встретит, сопроводит.
+                </button>
+        </div>
+    </div>
+</div>
+<script>
+    const button_disability= document.querySelector("#yes");
+   const button_med_supervisor= document.querySelector("#medSupervisor");
+    button_disability.addEventListener("click", handleClickDisability);
+    function handleClickDisability(e) {
+    button_med_supervisor.hidden=false;}
+</script>
+
+
+<style>
+    .parent {
+text-align: center;
+ position:relative;
+}
+.child {
+text-align: center;
+ margin: 10px;
+ padding: 12px 20px;
+}
+.child1 {
+ margin: 10px;
+text-align: center;
+}
+      button{
+                        width: 100px;
+                        height: 45px;
+                        border-radius: 10px;
+                        fx-border-color:rgb(255,255,153);
+                        padding: 12px 20px;
+                        }
+    #disability{
+                        width: 250px;
+                        height: 45px;
+                        border-radius: 10px;
+                        fx-border-color:rgb(255,255,153);
+                        }
+                        #medSupervisor{
+                        width: 300px;
+                        height: 200px;
+                        border-radius: 10px;
+                        fx-border-color:rgb(255,255,153);
+                        }
+
+</style>
+
+</html>

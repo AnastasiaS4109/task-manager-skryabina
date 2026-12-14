@@ -1,0 +1,7 @@
+-- CREATE TEXT SEARCH DICTIONARY dictionary_synonym (
+--     TEMPLATE = synonym,
+--     SYNONYMS = 'dictionary_synonym'
+--     );
+-- DROP TEXT SEARCH CONFIGURATION ru_search;
+-- CREATE TEXT SEARCH CONFIGURATION ru_search (COPY = russian);
+-- ALTER TEXT SEARCH CONFIGURATION ru_search ALTER MAPPING FOR asciiword, word WITH dictionary_synonym, russian_stem;

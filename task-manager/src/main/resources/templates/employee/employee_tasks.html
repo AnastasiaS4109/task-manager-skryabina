@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+
+<body>
+<div class="parent">
+    <div align="center">
+        <div class="child">
+            <h1>Задачи сотрудника</h1>
+        </div>
+        <form th:action="@{/employee/add/new/task}" th:object="${task}" method="post">
+            <div class="child">
+                <!--            <form th:action="@{'/employee/save/task/'+${task.uuid}}" th:object="${task}" method="post">-->
+                <body>
+                <table id="tasks_table" border="1px solid black;" width="800px">
+                    <thead>
+                    <tr>
+                        <th>Идентификационный номер</th>
+                        <th>Код</th>
+                        <th>Название</th>
+                        <th>Описание</th>
+                        <th>Приоритет</th>
+                        <th>Статус</th>
+                        <th>Дата создания</th>
+                        <th>Срок выполнения</th>
+                        <th>Категория</th>
+                        <th>Действие</th>
+
+                    </tr>
+                    </thead>
+                    <col width = "10.0%" >
+                   <col width = "10.0%" >
+                   <col width = "10.0%" >
+                    <col width = "10.0%" >
+	                 <col width = "10.0%" >
+                   <col width = "10.0%" >
+                   <col width = "10.0%" >
+                    <col width = "10.0%" >
+	                 <col width = "10.0%" >
+                    <col width = "10.0%"
+	                
+                    <tr th:each="task : ${setOfTasksOfEmployee}">
+                        <td th:text="${task.uuid}">Идентификационный номер</td>
+                        <td th:text="${task.code}">Код</td>
+                        <td th:text="${task.name}">Название</td>
+                        <td th:text="${task.description}">Описание</td>
+                        <td th:text="${task.priority}">Приоритет</td>
+                        <td th:text="${task.status}">Статус</td>
+                        <td th:text="${#dates.format(task.date, 'yyyy-MM-dd')}">Дата создания/td>
+                        <td th:text="${#dates.format(task.term, 'yyyy-MM-dd')}">Срок выполнения/td>
+                        <td th:text="${task.category}">Категория</td>
+                        <td>
+                            <a th:href="@{'/employee/'+${task.uuid}+'/remove/task/from/tasklist'}">Удалить задачу из
+                                списка</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        </td>
+                    </tr>
+                </table>
+                </body>
+                <!--            </form>-->
+            </div>
+            <div class="child">
+                <button type="submit" id="addNewTask">Добавить новую задачу</button>
+            </div>
+        </form>
+        <div class="child">
+            <form action="/departments" method="get" >
+                <button type="submit" id="toDepartments">К подразделениям</button>
+            </form>
+        </div>
+
+
+        <style>
+            .parent{
+  text-align: center;
+      border: 4px solid #B0C4DE;
+  border-radius: 10px;
+
+  position:relative;
+  }
+   .child{
+    margin: 10px;
+  border: 4px solid #B0C4DE;
+    border-radius: 10px;
+ padding: 12px 20px;
+    color: black;
+    position: relative;
+     margin: 25px;
+    top:50%;
+    left:0%;
+    }
+          button {
+           width: 180px;
+          height: 40px;
+          border-radius: 10px;
+          fx-border-color:rgb(255,255,153);
+          font-size: 16px;
+     }
+                 sortedChildren.sort((a, b) => a.textContent.localeCompare(b.textContent));
+        </style>
+
+
+    </div>
+</div>
+</body>
+</html>

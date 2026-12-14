@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<!--<html xmlns:th="http://www.thymeleaf.org">-->
+<html xmlns="http://www.w3.org/1999/xhtml"
+>
+<body >
+<head>
+    <meta charset="utf-8"/>
+ 
+</head>
+<div class="parent">
+	   <title>Записаться на прием</title>
+    <div class="child">
+
+        <div class = "child0" >
+            <button type="button" id="makeAppointment" name="makeAppointment">Записаться на прием</button>
+            <br>
+            <button type="button" id="makediscussion" name="makediscussion">Оценить прием</button>
+        </div>
+        <div class="child1">
+
+            <!--            <label id="chooseCity" name="chooseCity" hidden>Укажите город</label>-->
+            <!--            <div class="child">-->
+            <div class="child2">
+                <div id="output_define_symptoms" hidden>Что Вас беспокоит?</div>
+            </div>
+            <div class="child2">
+                <input type="text" class="form-control" id="symptoms" name="symptoms" hidden/>
+            </div>
+            <div class = "child3s" >
+                <div align="center">
+                    <div class="button-container" id="btn_container_symp">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="child1">
+            <!--            <div class="child">-->
+            <!--                <label id="chooseCity" name="chooseCity" hidden>Укажите город</label>-->
+            <!--            </div>-->
+
+            <div class = "child2" >
+                <div hidden id = "output_choose_city" >Выберите, пжст, город</div >
+            </div >
+            <div class = "child2" >
+                <input class = "form-control" hidden id = "city" name = "city" type = "text" />
+            </div >
+            <div class = "child3" >
+                <button hidden id = "Moskva" type = "button" >Москва</button >
+                <button hidden id = "StPetersburg" type = "button" >Санкт-Петербург</button >
+                <button hidden id = "Nizhny_Novgorod" type = "button" >Нижний Новгород</button >
+                <button hidden id = "Samara" type = "button" >Самара</button >
+            </div >
+        </div >
+
+        <div class = "child1" >
+            <!--            <label id="chooseCity" name="chooseCity" hidden>Укажите город</label>-->
+            <!--            <div class="child">-->
+            <div class = "child2" >
+                <div hidden id = "output_choose_hospital" >Выберите, пжст, больницу</div >
+            </div >
+            <div class = "child3" >
+                <div align = "center" >
+                    <div class = "button-container" id = "btn_container_hsp" >
+
+                    </div >
+                </div >
+            </div >
+        </div >
+        <div class = "childT" >
+            <!--            <label id="chooseCity" name="chooseCity" hidden>Укажите город</label>-->
+            <!--            <div class="child">-->
+            <div class = "child2" >
+                <div hidden id = "output_choose_doctor" >Выберите, пжст, врача</div >
+            </div >
+            <div class = "child1T" >
+                <table id = "myTable" >
+                    <tbody id = "table-body" >
+                    <!-- Строки будут генерироваться здесь -->
+                    </tbody >
+                </table >
+	            <!--                    <select class="doctors" id="doctorS" name="doctorS" th:field="*{doctor}">-->
+	            <!--                    </select>-->
+            </div >
+        </div >
+	    <br>
+	    <br>
+	    <br>
+	    <br>
+	    <br>
+	     <br>
+	    <br>
+	    <br>
+        <div class = "child1" >
+            <!--            <label id="chooseCity" name="chooseCity" hidden>Укажите город</label>-->
+            <!--            <div class="child">-->
+            <div class = "child2" >
+                <div hidden id = "output_choose_patient" >Введите, пжст, № СНИЛС</div >
+            </div >
+            <div class = "child3" >
+                <input class = "form-control" hidden id = "snilsNr" type = "text" />
+                <button hidden id = "patientFIO" type = "button" ></button >
+            </div >
+        </div >
+        <br >
+        <br >
+        <br >
+        <div class = "child1" >
+            <div class = "child2" >
+                <label class = "form-control" hidden id = "dateL" >Дата приема</label >
+            </div >
+            <div class = "child3" >
+                <input class = "form-control" hidden id = "appointmentDateD" name = "datepicker" type = "date" >
+                <script >
+                    const today = new Date().toISOString().split('T')[0];
+                    document.getElementById('appointmentDateD').setAttribute('min', today);
+                    document.getElementById('appointmentDateD').setAttribute('max', today+93);
+                </script >
+            </div >
+            <div class = "child2" >
+                <label class = "form-control" hidden id = "timeL" >Время приема</label >
+            </div >
+            <div class = "child3" >
+                <select class = "timeIntervals" hidden id = "timeS" name = "timeIntervalsS" >
+                    <option th:each = "time : ${setOfTimeIntervals}" th:text = "${time}"
+                            th:value = "${time}" ></option >
+                </select >
+            </div>
+
+        </div>
+	     <div class = "child1" >
+            
+            <div class = "child3" >
+       <form action = "/save/patient/appointment" >
+            <button  id = "saveAppn" hidden >Сохранить</button >
+        </form >
+            </div >
+        </div >
+    </div>
+</div>
+
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script th:inline="javascript">
+    var city=null;
+  var medicalDepartment=null;
+   var hospital=null;
+ var doctorId=null;
+  var patientSnils=null;
+  var appointmentDate=null;
+  var appointmentTime=null;
+  const button_makeAppointment= document.querySelector("#makeAppointment");
+  const button_makediscussion= document.querySelector("#makediscussion");
+     const output_choose_city= document.querySelector("#output_choose_city");
+          const input_city = document.querySelector("#city");
+      var selectTime= document.getElementById('timeS');
+      selectTime.addEventListener("change", handleChangeTime);
+                const button_Moskva= document.querySelector("#Moskva");
+  const button_StPetersburg= document.querySelector("#StPetersburg");
+     const button_Nizhny_Novgorod= document.querySelector("#Nizhny_Novgorod");
+            const button_Samara= document.querySelector("#Samara");
+ const output_choose_hospital= document.querySelector("#output_choose_hospital");
+ const output_choose_doctor= document.querySelector("#output_choose_doctor");
+  button_makeAppointment.addEventListener("click", handleClickAppointment);
+   input_city.addEventListener("keyup", handleKeyUpChoosingCity);
+button_Moskva.addEventListener("click", handleClickMoskva);
+button_StPetersburg.addEventListener("click", handleClickStPetersburg);
+  button_Nizhny_Novgorod.addEventListener("click", handleClickNizhnyNovgorod);
+    button_Samara.addEventListener("click", handleClickSamara);
+      var setOfHospitalsMsk = [[${setOfHospitalsMoskva}]];
+     var setOfHospitalsSPb = [[${setOfHospitalsStPeterburg}]];
+        var setOfHospitalsSmr = [[${setOfHospitalsSamara}]];
+           var setOfHospitalsNN = [[${setOfHospitalsNizhnyNovgorod}]];
+             const buttonHospitalContainer = document.getElementById('btn_container_hsp');
+              var buttonMedicalDepartment=null;
+                    const output_choose_patient= document.querySelector("#output_choose_patient");
+                   const buttonPatientFio=document.getElementById('patientFIO');
+                     const button_save= document.querySelector("#saveAppn");
+ 
+   const inputPatientSnilsNr=document.getElementById('snilsNr');
+		        inputPatientSnilsNr.value="Введите, пжст, № Снилс";
+		        inputPatientSnilsNr.addEventListener('focus', handleFocusSnils);
+		        inputPatientSnilsNr.addEventListener('keyup', handleInsertSnils);
+
+var tableDoctors =null;
+
+
+  function handleClickAppointment(e) {
+  output_define_symptoms.hidden =false;
+const input_symptoms= document.querySelector("#symptoms");
+input_symptoms.hidden =false;
+ buttonMedicalDepartment= document.createElement('button');
+buttonMedicalDepartment.hidden=true;
+input_symptoms.addEventListener("keyup", function(event) {
+console.log('Клик по полю ввода:', event.target.value);
+const symptoms=event.target.value;
+$.ajax({
+type: "GET",
+<!--  content-Type: text/html; charset=utf-8,   // для GET часто не нужен, но не мешает-->
+url: "/check/matching/by/medical/department/choice",
+data: { value: symptoms },
+    dataType: 'json',
+// Формируем объект с параметром
+success: function(response) {
+  console.log("RESP: "+response.mdepartment);
+buttonMedicalDepartment.textContent = `${response.mdepartment}`;
+medicalDepartment = `${response.mdepartment}`;
+buttonMedicalDepartment.hidden=false;
+<!--buttonMedicalDepartment.textContent = medicalDepartmentName;-->                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  w);&ndash;&gt;&ndash;&gt;&ndash;&gt;&ndash;&gt;&ndash;&gt;-->
+output_choose_city.hidden=false;
+input_city.hidden=false;
+},
+error: function(xhr, status, error) {
+  console.error("Ошибка:", error);
+}
+});
+});
+const container = document.querySelector('.child3s');
+container.appendChild(buttonMedicalDepartment);
+<!--document.body.appendChild(buttonMedicalDepartment);-->
+}
+
+<!--   function chooseCity() {-->
+<!--output_choose_city.hidden = false;-->
+<!--input_city.hidden = false;-->
+<!--input_city.addEventListener("keyup", handleKeyUpChoosingCity);-->
+<!--}-->
+
+function handleKeyUpChoosingCity(e) {
+if(e.target.value.startsWith('М')){
+<!--  button_Moskva('button[id="#Moskva"]').hidden = false;-->
+button_Moskva.hidden = false;
+button_StPetersburg.hidden = true;
+    button_Samara.hidden = true;
+    button_Nizhny_Novgorod.hidden = true;
+}else if(e.target.value.startsWith('С')){
+  button_StPetersburg.hidden = false;
+    button_Samara.hidden = false;
+    button_Moskva.hidden = true;
+    button_Nizhny_Novgorod.hidden = true;
+}else if(e.target.value.startsWith('Н')){
+  button_Nizhny_Novgorod.hidden = false;
+   button_StPetersburg.hidden = true;
+    button_Samara.hidden = true;
+    button_Moskva.hidden = true;
+}}
+
+
+function handleClickMoskva(e) {
+city='Москва';
+output_choose_hospital.hidden =false;
+buttonHospitalContainer.replaceChildren();
+      setOfHospitalsMsk.forEach(hospital => {
+const buttonHospital = document.createElement('button');
+buttonHospital.textContent=`${hospital.name}`;
+ buttonHospitalContainer.appendChild(buttonHospital);
+  buttonHospital.addEventListener('click', handleClickHospital);
+});
+}
+
+   function handleClickStPetersburg(e) {
+   city='СанкПетербург';
+output_choose_hospital.hidden =false;
+buttonHospitalContainer.replaceChildren();
+      setOfHospitalsSPb.forEach(hospital => {
+const buttonHospital = document.createElement('button');
+buttonHospital.textContent=`${hospital.name}`;
+ buttonHospitalContainer.appendChild(buttonHospital);
+     buttonHospital.addEventListener('click', handleClickHospital);
+});
+}
+   function handleClickSamara(e) {
+    city='Самара';
+output_choose_hospital.hidden =false;
+buttonHospitalContainer.replaceChildren();
+      setOfHospitalsSmr.forEach(hospital => {
+const buttonHospital = document.createElement('button');
+buttonHospital.textContent=`${hospital.name}`;;
+ buttonHospitalContainer.appendChild(buttonHospital);
+  buttonHospital.addEventListener('click', handleClickHospital);
+});
+}
+    function handleClickNizhnyNovgorod(e) {
+     city='Нижний Новгород';
+     buttonHospitalContainer.replaceChildren();
+output_choose_hospital.hidden =false;
+      setOfHospitalsNN.forEach(hospital => {
+const buttonHospital = document.createElement('button');
+buttonHospital.textContent=`${hospital.name}`;
+ buttonHospitalContainer.appendChild(buttonHospital);
+  buttonHospital.addEventListener('click', handleClickHospital);
+});
+}
+
+
+
+
+
+
+   function handleClickHospital(e) {
+   selectedMedicalDepartment= buttonMedicalDepartment.textContent;
+   selectedHospital= e.target.textContent;
+hospital=selectedHospital;
+    var selectedHospitalAndMedicalDepartment = [];
+   var postData = null;
+selectedHospitalAndMedicalDepartment= [selectedHospital,selectedMedicalDepartment];
+postData = JSON.stringify({ stringArray:selectedHospitalAndMedicalDepartment });
+output_choose_doctor.hidden=false;
+if(selectedHospital!=null&&selectedMedicalDepartment!=null){
+console.log("CHECKING908");
+console.log("POSTDATA"+postData);
+$.ajax({
+type: "GET",
+url: "/define/doctors/list",
+dataType: 'json',
+data: { value: postData},
+   success: function(response) {
+  console.log("RESP: "+response.array);
+  const arrayOfDoctorsDto = JSON.parse(response.array);
+console.log(arrayOfDoctorsDto[0]);
+
+  document.getElementById('table-body').replaceChildren();
+  const tableDoctors = document.createElement('table');
+  const appointmentDateL=document.getElementById('dateL');
+  const appointmentTimeL=document.getElementById('timeL');
+ const appointmentDateD=document.getElementById('appointmentDateD');
+ appointmentDateD.addEventListener('change', handleChangeAppointmentDate);
+  const timeS=document.getElementById('timeS');
+tableDoctors.border = '1';
+
+// Добавляем таблицу в тело
+ document.getElementById('table-body').appendChild(tableDoctors);
+
+  let rows = tableDoctors.rows;
+// Начинаем с последней строки данных (индекс >= количеству строк в <thead>)
+for (let i = rows.length - 1; i >= 0; i--) {
+  tableDoctors.deleteRow(i);
+}
+const th1 = document.createElement('th');
+th1.textContent = "Выбрать";
+tableDoctors.appendChild(th1);
+const th2 = document.createElement('th');
+th2.textContent = "№";
+tableDoctors.appendChild(th2);
+const th3 = document.createElement('th');
+th3.textContent = "Фамилия";
+tableDoctors.appendChild(th3);
+const th4 = document.createElement('th');
+th4.textContent = "Имя";
+tableDoctors.appendChild(th4);
+  const th5 = document.createElement('th');
+th5.textContent = "Отчество";
+tableDoctors.appendChild(th5);
+const th6 = document.createElement('th');
+th6.textContent = "Клиника";
+tableDoctors.appendChild(th6);
+const th7 = document.createElement('th');
+th7.textContent = "Подразделение";
+tableDoctors.appendChild(th7);
+const th8 = document.createElement('th');
+th8.textContent = "Позиция";
+tableDoctors.appendChild(th8);
+ const th9 = document.createElement('th');
+th9.textContent = "Специализация";
+tableDoctors.appendChild(th9);
+const th10 = document.createElement('th');
+th10.textContent = "Рейтинг";
+tableDoctors.appendChild(th10);
+// Генерируем строки
+arrayOfDoctorsDto.forEach(d => {
+const tr = document.createElement('tr');
+// Ячейка с чекбоксом
+const checkboxCell = document.createElement('td');
+const checkbox = document.createElement('input');
+checkbox.type = 'checkbox';
+checkbox.name = 'option';
+checkbox.checked = d.selected || false; // Если в данных есть поле selected — используем его значение
+checkboxCell.appendChild(checkbox);
+tr.appendChild(checkboxCell);
+
+document.querySelectorAll('input[type="checkbox"][name="option"]').forEach(checkbox => {
+checkbox.addEventListener('click', function() {
+  if (this.checked) {
+      var row = checkbox.parentNode.parentNode;
+      console.log("CHECKBOX_CHECKED"+row.innerHTML);
+ inputPatientSnilsNr.hidden=false;
+
+  // Теперь можно работать с строкой
+  console.log("Строка:", row);
+  console.log("Содержимое:", row.textContent); // или row.innerHTML
+
+  // Пример: вывести все ячейки строки
+  var cells = row.getElementsByTagName('td');
+  for (var i = 0; i < cells.length; i++) {
+    console.log("Ячейка", i, ":", cells[i].textContent);
+  }
+  doctorId=cells[1].textContent;
+  console.log("DOCTOR______ID"+doctorId);
+appointmentDateL.hidden=false;
+   appointmentTimeL.hidden=false;
+  appointmentDateD.hidden=false;
+   timeS.hidden=false;
+    // Снять отметку со всех остальных в той же группе
+    document.querySelectorAll('input[type="checkbox"][name="option"]').forEach(other => {
+      if (other !== this) {
+        other.checked = false;
+      }
+    });
+  }
+});
+});
+// Остальные ячейки с данными
+Object.values(d).forEach(value => {
+  const td = document.createElement('td');
+  td.textContent = value;
+  tr.appendChild(td);
+});
+tableDoctors.appendChild(tr);
+<!-- console.log("DOCTOR_ID::::::"+tableDoctors.rows[1].cells[2].textContent); -->
+<!-- console.log("DOCTOR_ID::::::"+tableDoctors.rows[1].textContent); -->
+<!-- if (tableDoctors) { // Проверяем, что таблица найдена -->
+<!--     const firstRowCells = table.rows.cells; -->
+<!--     console.log(firstRowCells ); -->
+<!-- } -->
+});
+
+function handleChangeAppointmentDate(){
+var dateOfAppointment=appointmentDateD.value;
+console.log("TEST_DATE"+ dateOfAppointment);
+appointmentDate=dateOfAppointment;
+var attributes= [medicalDepartment,hospital,doctorId,appointmentDate];
+var appointmentAttributes = JSON.stringify({ stringArray:attributes });
+console.log("TEST_DATE"+ appointmentAttributes);
+$.ajax({
+type: "GET",
+<!--  content-Type: text/html; charset=utf-8,   // для GET часто не нужен, но не мешает-->
+url: "/define/appointment/time",
+    data: { value: appointmentAttributes},
+     dataType: 'json',
+    // Формируем объект с параметром
+    success: function(response) {
+    console.log("RESP: "+response.array);
+    const timeIntervals = JSON.parse(response.array);
+    console.log(timeIntervals[0]);
+   var setOfTimes =timeIntervals;
+  
+   selectTime.replaceChildren();
+    setOfTimes.forEach(t=> {
+       const option = document.createElement('option');
+       option.value = t.time;
+       option.text = t.time;
+       selectTime.appendChild(option);
+    });
+    selectTime.addEventListener('click', handleClickTime);
+    }, error: function(xhr, status, error) {
+console.error("Ошибка:", error);
+}
+});
+}
+},
+error: function(xhr, status, error) {
+  console.error("Ошибка:", error);
+}
+});
+}}
+
+
+
+function handleFocusSnils(e){
+  if (this.value === 'Введите, пжст, № Снилс') {
+       this.value = '';
+   }
+}
+function handleInsertSnils(e){
+var snils=e.target.value;
+patientSnils=snils;
+$.ajax({
+type: "GET",
+url: "/find/patient/by/snils",
+data: { value: snils },
+ dataType: 'json',
+success: function(response) {
+console.log("RESP: "+response.patient);
+buttonPatientFio.hidden=false;
+buttonPatientFio.textContent = `${response.patientSurname}`+' ' +`${response.patientName}`+' ' +`${response.patientMiddleName}`;
+appointmentDateD.hidden=false;
+timeS.hidden=false;
+},
+error: function(xhr, status, error) {
+console.error("Ошибка:", error);
+}
+});
+}
+function handleChangeTime(e) {
+  appointmentTime= selectTime.value;
+  console.log(city+ ' '+ medicalDepartment+ ' '+hospital+ ' '+doctorId+ ' '+patientSnils+ ' '+appointmentDate+ ' '+appointmentTime);
+    var attributes= [city, medicalDepartment,hospital,doctorId,patientSnils,appointmentDate,appointmentTime];
+  var appointmentAttributes = JSON.stringify({ stringArray:attributes });
+  console.log(appointmentAttributes);
+  
+if(verifyAttributes()){
+console.log('AJAX!!!!');
+  $.ajax({
+type: "GET",
+url: "/save/patient/appointment/attributes",
+data: {value: appointmentAttributes},
+ dataType: 'json',
+success: function(response) {
+console.log("RESP: "+response.answer);
+ button_save.hidden=false;
+},
+error: function(xhr, status, error) {
+console.error("Ошибка:", error);
+}
+});}
+}
+
+	function verifyAttributes(){
+	var ret=false;
+	console.log("SEND_ATTRIBUTES!!!!");
+	  if(city===null){
+  alert("Поле 'Город' не заполнено!");
+
+  re}
+  else if(medicalDepartment===null){
+    alert("Поле 'Медицинское подразделение' не заполнено!");
+
+    }
+      else if(hospital===null){
+    alert("Поле 'Клиника' не заполнено!");
+  
+    }
+          else if(doctorId===null){
+    alert("Врач не выбран!");
+
+    }
+else if(patientSnils===null){
+    alert("Поле 'Снилс пациента' не заполнено!");
+
+    }
+    else if(appointmentDate===null){
+    alert("'Дата приема' не выбрана!");
+
+    }
+      else if(appointmentTime===null){
+    alert("'Время приема' не выбрано!");
+    }
+    console.log("SEND_TRUE!!!!");
+    ret=true;
+    return ret;
+	}
+
+
+
+</script>
+
+
+<style>
+    .parent {
+text-align: center;
+ position:relative;
+}
+   .body {
+ text-align: center;
+ justify-content: center;
+ display: flex;
+}
+.child {
+text-align: center;
+ margin: 10px;
+ padding: 12px 20px;
+}
+.child0 {
+text-align: center;
+ margin: 10px;
+ padding: 12px 20px;
+}
+
+text-align: center;
+ margin: 10px;
+ padding: 12px 20px;
+ display: flex;
+}
+
+.child1 {
+ margin: 10px;
+text-align: center;
+ justify-content: center;
+
+}
+.childT {
+ margin: 10px;
+text-align: center;
+ justify-content: center;
+ width: 800px;
+ height: 300px;
+   align-items:center;
+     display: inline-block;
+}
+
+.child1T {
+ margin: 10px;
+width: 800px;
+ height: 300px;
+  align-items:center;
+     display: inline-block;
+}
+
+#myTable {
+ margin: 5px;
+width: 790px;
+ height: 290px;
+    align-items:center;
+       display: inline-block;
+}
+#table-body {
+ margin: 5px;
+width: 780px;
+ height: 280px;
+    align-items:center;
+       display: inline-block;
+}
+
+.child2,.child3s {
+ margin: 20px;}
+
+      button{
+                        width: 190px;
+                        height: 45px;
+                        border-radius: 10px;
+                        fx-border-color:rgb(255,255,153);
+                        padding: 10px 10px;
+                        margin: 20px;
+                        text-align: center;
+                        }
+                        button:active {
+                    background-color: grey; /* Цвет при нажатии */
+                    transform: translateY(4px); /* Имитация нажатия (сдвиг вниз) */
+                }
+    #disability{
+                        width: 250px;
+                        height: 45px;
+                        border-radius: 10px;
+                        fx-border-color:rgb(255,255,153);
+                        }
+
+                        #medSupervisor{
+                        width: 300px;
+                        height: 200px;
+                        border-radius: 10px;
+                        fx-border-color:rgb(255,255,153);
+                        }
+#appointmentDateD{
+height: 25px;
+border-radius: 10px;
+width: 120px;
+  text-align: center;
+}
+
+#timeS{
+height: 40px;
+border-radius: 10px;
+width: 120px;
+ text-align: center;
+}
+
+ input{
+                        width: 250px;
+                        height: 15px;
+                        border-radius: 10px;
+                        fx-border-color:rgb(255,255,153);
+                        padding: 12px 20px;
+                        font-size: 16px;
+                        }
+
+</style>
+</body >
+</html>

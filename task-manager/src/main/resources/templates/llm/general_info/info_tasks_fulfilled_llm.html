@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <title>Управление задачами</title>
+</head>
+<div class="parent">
+    <br>
+    <br>
+    <div class="child">
+        <button type="button" id="entities_qst">Выберите, пожалуйста, интересующую Вас информацию:</button>
+
+        <br>
+        <br>
+        <div class="child1">
+            <button type="submit" id="fulfilled">Выполненные задачи</button>
+            <button type="button" id="overdue">Просроченные задачи</button>
+            <button type="button" id="urgent">Срочные задачи</button>
+
+        </div>
+    </div>
+    <br>
+    <div class="child">
+        <div id="fulfilledQuantity"><p th:text="${fulfilledTasksSize}" style="font-size: 18px"></p></div>
+        <div id="urgentQuantity" hidden></div>
+        <div id="overdueQuantity" hidden></div>
+    </div>
+    <div class="child">
+        <div class="child1">
+            <button type="button" id="openList">Открыть список?</button>
+        </div>
+        <div class="child1">
+            <button type="button" id="yesFulfilled">Да</button>
+            <button type="button" hidden id="yesOverdue">Да</button>
+            <button type="button" hidden id="yesUrgent">Да</button>
+            <button type="button" id="no">Нет</button>
+        </div>
+    </div>
+
+    <div class="child">
+        <table id="tasks_table" border="1px solid black;" width="800px">
+            <thead>
+            <tr>
+                <th>Идентификационный номер</th>
+                <th>Код</th>
+                <th>Название</th>
+                <th>Описание</th>
+                <th>Приоритет</th>
+                <th>Статус</th>
+                <th>Дата создания</th>
+                <th>Срок выполнения</th>
+                <th>Категория</th>
+                <th>Ссылки</th>
+                <th>Обсуждение</th>
+            </tr>
+            </thead>
+            <col width="16.3%">
+            <col width="16.3%">
+            <col width="16.3%">
+            <col width="16.3%">
+            <col width="16.3%">
+            <col width="16.3%">
+            <body>
+
+            <tr th:each="task : ${fulfilledTasks}">
+                <td th:text="${task.uuid}">Идентификационный номер</td>
+                <td th:text="${task.code}">Код</td>
+                <td th:text="${task.name}">Название</td>
+                <td th:text="${task.description}">Описание</td>
+                <td th:text="${task.priority}">Приоритет</td>
+                <td th:text="${task.status}">Статус</td>
+                <td th:text="${#dates.format(task.date, 'yyyy-MM-dd')}">Дата создания/td>
+                <td th:text="${#dates.format(task.term, 'yyyy-MM-dd')}">Срок выполнения/td>
+                <td th:text="${task.category}">Категория</td>
+                <td>
+                    <a th:href="@{'/tasks/update/' + ${task.uuid}}">Изменить</a>&nbsp;&nbsp;
+                    &nbsp;&nbsp;&nbsp;
+                    <a th:href="@{'/tasks/delete/' + ${task.uuid}}">Удалить</a>
+                </td>
+                <td>
+                    <a th:href="@{'/task/discuss/'+ ${task.uuid}}">Обсуждение</a>
+                </td>
+            </tr>
+            </body>
+        </table>
+    </div>
+    <br>
+    <br>
+    <div class="child">
+        <form action="/tasks" method="get">
+            <button type="submit" id="tasksList">К Списку задач</button>
+        </form>
+    </div>
+</div>
+
+<br>
+<br>
+
+
+<style>
+    .parent {
+     display: flex;
+       flex-direction: column;
+text-align: center;
+position: relative;
+margin: 25px;
+    padding: 10px;
+}
+
+.child {
+ display: inline-block;
+  align-items: center; /* Центрирование по вертикали */
+  margin: 15px;
+ padding: 12px 20px;
+}
+
+.child1 {
+display: inline-block;
+ padding: 12px 20px;
+}
+     #fulfilled, #overdue, #urgent, #tasksList, #openList {
+    width: 280px;
+    height: 40px;
+    border-radius: 10px;
+    fx-border-color:rgb(255,255,153);
+    font-size: 16px;
+    }
+     #entities_qst {
+    width: 450px;
+    height: 40px;
+    border-radius: 10px;
+    fx-border-color:rgb(255,255,153);
+    font-size: 16px;
+    }
+
+    #yesFulfilled, #yesOverdue, #yesUrgent, #no {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    fx-border-color:rgb(255,255,153);
+    font-size: 16px;
+    }
+    button:active {
+            background-color: grey; /* Цвет при нажатии */
+            transform: translateY(4px); /* Имитация нажатия (сдвиг вниз) */
+        }
+</style>
+
+
+</html>

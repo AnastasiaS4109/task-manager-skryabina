@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <title>Управление задачами</title>
+</head>
+<body>
+<div class="parent">
+    <div align="center">
+        <div class="child">
+            <h1>Cписок задач</h1>
+            <a href="/open/priority">Создать новую задачу </a>
+        </div>
+        <br/><br/>
+        <div class="child">
+            <form action="/tasks/filter" method="get">
+                <input type="text" name="nameInput" id="nameSearch" onkeyup="nameSearch()"
+                       placeholder="Поиск по названию"
+                       title="Название">
+
+                <input type="text" name="descriptionInput" id="descriptionSearch" onkeyup="descriptionSearch()"
+                       placeholder="Поиск по описанию"
+                       title="Описание">
+                <select class="priorities" id="priority" name="priority" placeholder="Выберите приоритет">
+                    <option value="">Выберите приоритет</option>
+                    <option th:each="priority : ${priorities}" th:value="${priority}"
+                            th:text="${priority}"></option>
+                </select>
+                <select class="states" id="status" name="status" placeholder="Выберите статус">
+                    <option value="">Выберите статус</option>
+                    <option th:each="status : ${states}" th:value="${status}" th:text="${status}"></option>
+
+                </select>
+                <button type="submit">Фильтровать</button>
+            </form>
+            <form action="/tasks" method="get">
+                <button type="submit" id="reset">Сбросить фильтры и поиск</button>
+            </form>
+            <form action="/info/tasks/llm" method="post">
+                <button type="info" id="info">Информация по задачам</button>
+            </form>
+        </div>
+        <div class="child">
+            <table id="tasks_table" border="1px solid black;" width="800px">
+                <thead>
+                <tr>
+                    <th>Идентификационный номер</th>
+                    <th>Код</th>
+                    <th>Название</th>
+                    <th>Описание</th>
+                    <th>Приоритет</th>
+                    <th>Статус</th>
+                    <th>Дата создания</th>
+                    <th>Срок выполнения</th>
+                    <th>Категория</th>
+                    <th>Исполнители</th>
+                    <th>Действия</th>
+                    <th>Обсуждение</th>
+                </tr>
+                </thead>
+                <col width="8.3%">
+            <col width="8.3%">
+	                  <col width="8.3%">
+            <col width="8.3%">
+	                  <col width="8.3%">
+            <col width="8.3%">
+	                  <col width="8.3%">
+            <col width="8.3%">
+                <col width="8.3%">
+            <col width="8.3%">
+	                            <col width="8.3%">
+            <col width="8.3%">
+	            
+	            
+                <body>
+
+                <tr th:each="task : ${setOfTasks}">
+
+                    <td th:text="${task.uuid}">Идентификационный номер</td>
+                    <td th:text="${task.code}">Код</td>
+                    <td th:text="${task.name}">Название</td>
+                    <td th:text="${task.description}">Описание</td>
+                    <td th:text="${task.priority}">Приоритет</td>
+                    <td th:text="${task.status}">Статус</td>
+
+                    <td th:text="${#dates.format(task.date, 'yyyy-MM-dd')}">Дата создания</td>
+                    <td th:text="${#dates.format(task.term, 'yyyy-MM-dd')}">Срок выполнения</td>
+                    <td th:text="${task.category}">Категория</td>
+                    <td>
+                        <a th:href="@{'/task/'+${task.uuid}+'/employees'}" data-attribute="discuss">Исполнители</a>
+
+                    </td>
+                    <td>
+                        <a th:href="@{'/tasks/update/' + ${task.uuid}}">Изменить</a>&nbsp;&nbsp;
+
+                        &nbsp;&nbsp;&nbsp;
+                        <a th:href="@{'/tasks/delete/' + ${task.uuid}}">Удалить</a>
+                    </td>
+                    <td>
+                        <a th:href="@{'/task/discuss/'+ ${task.uuid}}" data-attribute="discuss">Обсуждение по
+                            тематике</a>
+                        <a th:href="@{'/general/discussion}" data-attribute="discussTask">Обсуждение
+                            общее</a>
+                    </td>
+                </tr>
+                </body>
+            </table>
+        </div>
+        <div class="child">
+            <form action="/start">
+                <button type="submit" id="toStart">К Началу</button>
+            </form>
+        </div>
+        <script>
+
+            sortedChildren.sort((a, b) => a.textContent.localeCompare(b.textContent));
+        </script>
+        <script>
+            function nameSearch() {
+              var input, filter, table, tr, td, i;
+              input = document.getElementById("nameInput");
+              filter = input.value.toUpperCase();
+              table = document.getElementById("tasks_table");
+              tr = table.getElementsByTagName("tr");
+              for (i = 0; i < tr.length; i++) {
+                td = tr[i].getElementsByTagName("td")[1];
+                if (td) {
+                  if (td.innerHTML.toUpperCase().indexOf(filter) > -1) {
+                    tr[i].style.display = "";
+                  } else {
+                    tr[i].style.display = "none";
+                  }
+                }
+              }
+            }
+             function descriptionSearch() {
+              var input, filter, table, tr, td, i;
+              input = document.getElementById("descriptionInput");
+              filter = input.value.toUpperCase();
+              table = document.getElementById("tasks_table");
+              tr = table.getElementsByTagName("tr");
+              for (i = 0; i < tr.length; i++) {
+                td = tr[i].getElementsByTagName("td")[1];
+                if (td) {
+                  if (td.innerHTML.toUpperCase().indexOf(filter) > -1) {
+                    tr[i].style.display = "";
+                  } else {
+                    tr[i].style.display = "none";
+                  }
+                }
+              }
+            }
+        </script>
+
+
+        <style>
+            .parent {
+             display: flex;
+               flex-direction: column;
+        text-align: center;
+        position: relative;
+        margin: 8 px;
+            padding: 10px;
+        }
+
+        .child {
+         display: inline-block;
+          align-items: center; /* Центрирование по вертикали */
+          margin: 5px;
+         padding: 12px 20px;
+        }
+
+        .child1 {
+        display: inline-block;
+         padding: 12px 20px;
+
+        }
+             button, select, input {
+            width: 210px;
+            height: 28px;
+            border-radius: 10px;
+            fx-border-color:rgb(255,255,153);
+            font-size: 14px;
+   margin: 3px;
+            }
+
+            button:active {
+                    background-color: grey; /* Цвет при нажатии */
+                    transform: translateY(4px); /* Имитация нажатия (сдвиг вниз) */
+                }
+
+            th, td {
+ width: 400px;
+}
+        </style>
+    </div>
+</div>
+</div>
+</body>
+</html>

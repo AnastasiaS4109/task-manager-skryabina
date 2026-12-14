@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+        <property name="connection.url">jdbc:postgresql://localhost:5438/manager?currentSchema=taskmanager</property>
+        <property name="connection.driver_class">org.postgresql.Driver</property>
+        <property name="connection.username">postgres</property>
+        <property name="connection.password">12345</property>
+
+        <property name="current_session_context_class">thread</property>
+        <property name="dialect">org.hibernate.dialect.PostgresPlusDialect</property>
+        <property name="show_sql">true</property>
+        <mapping class="skryabina.aa.task.entity.Department"/>
+        <mapping class="skryabina.aa.task.entity.Employee"/>
+        <mapping class="skryabina.aa.task.entity.Task"/>
+        <mapping class="skryabina.aa.task.entity.EmpInformation"/>
+        <mapping class="skryabina.aa.task.entity.llm.LlmObt"/>
+        <mapping class="skryabina.aa.task.entity.medicine.Hospital"/>
+        <mapping class="skryabina.aa.task.entity.medicine.MedicalDepartment"/>
+        <mapping class="skryabina.aa.task.entity.medicine.Appointment"/>
+        <mapping class="skryabina.aa.task.entity.medicine.discussion"/>
+        <mapping class="skryabina.aa.task.entity.medicalStaff.MedicalStaff"/>
+        <mapping class="skryabina.aa.task.entity.medicalStaff.Doctor"/>
+        <mapping class="skryabina.aa.task.entity.medicalStaff.MedicalSupervisor"/>
+        <mapping class="skryabina.aa.task.entity.patient.Patient"/>
+        <mapping class="skryabina.aa.task.entity.patient.Invalid"/>
+        <mapping class="skryabina.aa.task.entity.patient.Normal"/>
+        <mapping class="skryabina.aa.task.entity.patient.Retiree"/>
+        <mapping class="skryabina.aa.task.entity.patient.Retiree"/>
+        <mapping class="skryabina.aa.task.entity.test.Item"/>
+        <mapping class="skryabina.aa.task.entity.model.medicalStaff.DoctorDTO"/>
+    </session-factory>
+</hibernate-configuration>

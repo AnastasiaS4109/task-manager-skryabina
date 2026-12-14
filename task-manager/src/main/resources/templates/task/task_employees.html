@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+
+<body>
+<div class="parent">
+    <div align="center">
+        <div class="child">
+            <h1>Исполнители задачи</h1>
+        </div>
+        <div class="child">
+            <form th:action="@{/task/add/new/employee}" th:object="${employee}" method="post">
+                <div class="child1">
+                    <!--            <form th:action="@{'/employee/save/task/'+${task.uuid}}" th:object="${task}" method="post">-->
+                    <body>
+
+                    <table id="employee_table" border="1px solid black;" width="800px">
+                        <thead>
+                        <tr>
+                            <th>Идентификационный номер</th>
+                            <th>Фамилия</th>
+                            <th>Имя</th>
+                            <th>Отчество</th>
+                            <th>Должность</th>
+                            <th>Задачи</th>
+                            <th>Дополнительная информация</th>
+                            <th>Дeйствия</th>
+                        </tr>
+                        </thead>
+                        <col width="12.5%">
+                             <col width="12.5%">
+	                      <col width="12.5%">
+                             <col width="12.5%">
+	                      <col width="12.5%">
+                             <col width="12.5%">
+	                      <col width="12.5%">
+                             <col width="12.5%">
+                        <body>
+
+                        <tr th:each="employee : ${setOfEmployeesOfTask}">
+                            <td th:text="${employee.id}">Идентификационный номер</td>
+                            <td th:text="${employee.surname}">Фамилия</td>
+                            <td th:text="${employee.name}">Имя</td>
+                            <td th:text="${employee.middleName}">Отчество</td>
+                            <td th:text="${employee.position}">Должность</td>
+                            <td>
+                                <a th:href="@{'/employee/'+${employee.id}+'/tasks'}">Задачи</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                            </td>
+                            <td>
+                                <a th:href="@{'/empinformation/empinformation/'+${employee.id}}">Доп. информация</a>
+                            </td>
+                            <td>
+                                <a th:href="@{'/task/'+${employee.id}+'/remove/employee/from/employeelist'}">Удалить
+                                    сотрудника из списка</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+                            </td>
+                        </tr>
+                        </body>
+                    </table>
+                    </body>
+
+                </div>
+                <br>
+                <div class="child1">
+                    <form action="/task/add/new/employee" method="get">
+                        <button type="submit" id="add">Добавить нового исполнителя</button>
+                    </form>
+                </div>
+            </form>
+        </div>
+        <br>
+        <div class="child">
+            <form action="/start" method="get">
+                <button type="submit" id="toStart">К Началу</button>
+            </form>
+        </div>
+
+    </div>
+    <style>
+        button {
+    width: 180px;
+    height: 40px;
+    border-radius: 10px;
+    fx-border-color:rgb(255,255,153);
+    font-size: 14px;
+    }
+    </style>
+</div>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+>
+<head>
+    <meta charset="utf-8"/>
+    <title>Управление задачами</title>
+</head>
+<div class="parent">
+    <br>
+    <br>
+    <div class="child">
+        <button type="button" id="entities_qst">Выберете, пожалуйста, интересующую Вас информацию:</button>
+        <br>
+        <br>
+        <div class="child1">
+            <button type="button" id="fulfilled">Выполненные задачи</button>
+        </div>
+        <div class="child1">
+            <button type="button" id="overdue">Просроченные задачи</button>
+        </div>
+        <div class="child1">
+            <button type="button" id="urgent">Срочные задачи</button>
+        </div>
+    </div>
+    <br>
+    <br>
+    <div class="child">
+        <div class="child1">
+            <div id="fulfilledQuantity" hidden style="font-size: 18px"></div>
+        </div>
+        <div class="child1">
+            <div id="urgentQuantity" hidden style="font-size: 18px"></div>
+        </div>
+        <div class="child1">
+            <div id="overdueQuantity" hidden style="font-size: 18px"></div>
+        </div>
+    </div>
+    <br>
+    <div class="child">
+        <button type="button" hidden id="openList">Открыть список?</button>
+    </div>
+    <div class="child">
+        <div class="child1">
+            <form action="/info/fulfilled/tasks/llm" method="post">
+                <button type="submit" hidden id="yesFulfilled">Да</button>
+            </form>
+        </div>
+        <div class="child1">
+            <form action="/info/overdue/tasks/llm" method="post">
+                <button type="submit" hidden id="yesOverdue">Да</button>
+            </form>
+        </div>
+        <div class="child1">
+            <form action="/info/urgent/tasks/llm" method="post">
+                <button type="submit" hidden id="yesUrgent">Да</button>
+            </form>
+        </div>
+        <div class="child1">
+            <button type="button" hidden id="no">Нет</button>
+        </div>
+    </div>
+    <div class="child">
+        <form action="/tasks" method="get">
+            <button type="submit" id="tasksList">К Списку задач</button>
+        </form>
+    </div>
+
+</div>
+<script>
+    const fulfilledQuantity = document.getElementById("fulfilledQuantity");
+     const button_fulfilled = document.querySelector("#fulfilled");
+     const button_overdue = document.querySelector("#overdue");
+     const button_urgent = document.querySelector("#urgent");
+     const button_open_list = document.querySelector("#openList");
+     const button_yes_fulfilled = document.querySelector("#yesFulfilled");
+     const button_yes_overdue = document.querySelector("#yesOverdue");
+     const button_yes_urgent = document.querySelector("#yesUrgent");
+      const button_no = document.querySelector("#no");
+      const button_tasks_list = document.querySelector("#tasksList");
+     button_fulfilled.addEventListener("click", handleClickFulfilled);
+     button_overdue.addEventListener("click", handleClickOverdue);
+    button_urgent.addEventListener("click", handleClickUrgent);
+     button_no.addEventListener("click", handleClickNo);
+
+    function handleClickFulfilled(e) {
+    fulfilledQuantity.hidden=false;
+    fulfilledQuantity.textContent = [[${fulfilledTasksSize}]];
+    button_open_list.hidden=false;
+    button_yes_fulfilled.hidden=false;
+    button_no.hidden=false;
+     button_yes_overdue.hidden=true;
+     button_yes_urgent.hidden=true;
+     button_overdue.disabled=true;
+     button_urgent.disabled=true;
+    }
+    function handleClickOverdue(e) {
+    fulfilledQuantity.hidden=false;
+    fulfilledQuantity.textContent = [[${overdueTasksSize}]];
+    button_open_list.hidden=false;
+    button_yes_overdue.hidden=false;
+    button_no.hidden=false;
+     button_yes_fulfilled.hidden=true;
+     button_yes_urgent.hidden=true;
+      button_fulfilled.disabled=true;
+     button_urgent.disabled=true;
+    }
+    function handleClickUrgent(e) {
+    fulfilledQuantity.hidden=false;
+    fulfilledQuantity.textContent = [[${urgentTasksSize}]];
+    button_open_list.hidden=false;
+    button_yes_urgent.hidden=false;
+    button_no.hidden=false;
+     button_yes_overdue.hidden=true;
+     button_yes_fulfilled.hidden=true;
+     button_fulfilled.disabled=true;
+     button_overdue.disabled=true;
+    }
+    function handleClickNo(e) {
+       button_tasks_list.hidden=false;
+    }
+</script>
+
+<br>
+<br>
+
+
+<style>
+    .parent {
+     display: flex;
+   flex-direction: column;
+text-align: center;
+position: relative;
+margin: 25px;
+    padding: 10px;
+}
+.child {
+display: inline-block;
+margin: 15px;
+ padding: 12px 20px;
+}
+.child1 {
+display: inline-block;
+<!--position: relative;-->
+ padding: 12px 20px;
+}
+      #fulfilled, #overdue, #urgent, #tasksList, #openList {
+    width: 280px;
+    height: 40px;
+    border-radius: 10px;
+    fx-border-color:rgb(255,255,153);
+    font-size: 16px;
+    }
+     #entities_qst {
+    width: 450px;
+    height: 40px;
+    border-radius: 10px;
+    fx-border-color:rgb(255,255,153);
+    font-size: 16px;
+    }
+
+    #yesFulfilled, #yesOverdue, #yesUrgent, #no {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    fx-border-color:rgb(255,255,153);
+    font-size: 16px;
+    }
+    button:active {
+            background-color: grey; /* Цвет при нажатии */
+            transform: translateY(4px); /* Имитация нажатия (сдвиг вниз) */
+        }
+</style>
+</html>

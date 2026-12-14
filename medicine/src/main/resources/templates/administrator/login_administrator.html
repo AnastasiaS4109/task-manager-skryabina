@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" >
+<div class="parent">
+    <div class="child">
+        <form action="/verify/administrator">
+            <div class="child0">
+                <div class="child1">
+                    <label class="form-control" id="loginAdministrator">Логин</label>
+                </div>
+                <div class="child1">
+                    <input class="form-control" type="text" name="login" th:object="${loginAdministrator}">
+                </div>
+            </div>
+            <br>
+            <br>
+            <div class="child0">
+                <div class="child1">
+                    <label class="form-control" id="passwordAdministrator">Пароль</label>
+                </div>
+                <div class="child1">
+                    <input class="form-control" type="text" name="password" th:object="${passwordAdministrator}">
+                </div>
+            </div>
+            <br>
+            <br>
+            <div class="child1">
+                <button id="verify">Войти</button>
+            </div>
+        </form>
+    </div>
+
+</div>
+
+<style>
+    .parent {
+text-align: center;
+ position:relative;
+}
+.child {
+text-align: center;
+ margin: 10px;
+ padding: 12px 20px;
+}
+.child0 {
+text-align: center;
+ margin: 10px;
+ padding: 12px 20px;
+ display: inline-block;
+ justify-content: center;
+ display: flex;
+}
+.child1 {
+ margin: 10px;
+text-align: center;
+}
+ input{
+                        width: 100px;
+                        height: 15px;
+                        border-radius: 10px;
+                        fx-border-color:rgb(255,255,153);
+                        padding: 12px 20px;
+                        }
+      button{
+                        width: 100px;
+                        height: 45px;
+                        border-radius: 10px;
+                        fx-border-color:rgb(255,255,153);
+                        padding: 12px 20px;
+                        }
+</style>
+
+</html>

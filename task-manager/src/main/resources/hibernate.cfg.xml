@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+        <property name="connection.url">jdbc:postgresql://localhost:5438/manager?currentSchema=taskmanager</property>
+        <property name="connection.driver_class">org.postgresql.Driver</property>
+        <property name="connection.username">postgres</property>
+        <property name="connection.password">12345</property>
+
+        <property name="current_session_context_class">thread</property>
+        <property name="dialect">org.hibernate.dialect.PostgresPlusDialect</property>
+        <property name="show_sql">true</property>
+
+        <mapping class="com.skryabina.aa.entity.LlmObt"/>
+        <mapping class="com.skryabina.aa.entity.Hospital"/>
+        <mapping class="com.skryabina.aa.entity.MedicalDepartment"/>
+        <mapping class="com.skryabina.aa.entity.Appointment"/>
+        <mapping class="com.skryabina.aa.entity.medicalStaff.MedicalStaff"/>
+        <mapping class="com.skryabina.aa.entity.medicalStaff.Doctor"/>
+        <mapping class="com.skryabina.aa.entity.medicalStaff.MedicalSupervisor"/>
+        <mapping class="com.skryabina.aa.entity.patient.Patient"/>
+        <mapping class="com.skryabina.aa.entity.patient.Invalid"/>
+        <mapping class="com.skryabina.aa.entity.patient.Normal"/>
+        <mapping class="com.skryabina.aa.entity.patient.Retiree"/>
+        <mapping class="com.skryabina.aa.model.AppointmentDTO"/>
+        <mapping class="com.skryabina.aa.model.DoctorDTO"/>
+        <mapping class="com.skryabina.aa.model.MedicalSupervisorDTO"/>
+    </session-factory>
+</hibernate-configuration>

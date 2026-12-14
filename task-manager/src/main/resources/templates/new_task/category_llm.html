@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<head>
+</head>
+<body>
+
+<div class="parent">
+    <label>Определить для новой задачи 'Категоризацию'?</label>
+    <div class="child">
+        <div class="child1">
+            <form action="/set/category" >
+                <button type="submit" id="yes">Да</button>
+            </form>
+        </div>
+        <div class="child1">
+            <form action="/tasks/save" >
+                <button type="submit" id="no">Нет</button>
+            </form>
+        </div>
+        <div class="child">
+            <form action="/tasks" >
+                <button type="submit" id="taskList">К Cписку задач</button>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+<style>
+
+    body {
+        display: grid;
+       font-family: Tahoma, sans-serif;
+       background-color: white;
+       }
+       .parent {
+       text-align: center;
+       border: 4px solid #B0C4DE;
+       border-radius: 10px;
+       margin: 15px;
+       padding: 10px;
+       }
+        .child{
+      border: 4px solid #B0C4DE;
+       border-radius: 10px;
+       margin: 5px;
+       padding: 5px;
+        color: #B0C4DE;
+       }
+       .child1{
+   display: inline-block;
+   border: 4px solid #B0C4DE;
+       border-radius: 10px;
+       margin: 5px;
+       padding: 5px;
+   color: #B0C4DE;
+   font-size: 16px;
+       }
+        #yes {
+                       width: 180px;
+                       height: 45px;
+                       border-radius: 10px;
+                       fx-border-color:rgb(255,255,153);
+                       font-size: 16px;
+                       }
+       #no  {
+                       width: 180px;
+                       border-radius: 10px;
+                       height: 45px;
+                       fx-border-color:rgb(255,255,153);
+                       font-size: 16px;
+                       }
+        #taskList  {
+                       width: 180px;
+                       border-radius: 10px;
+                       height: 45px;
+                       fx-border-color:rgb(255,255,153);
+                       font-size: 16px;
+                       }
+
+
+</style>
+
+</body>
+</html>

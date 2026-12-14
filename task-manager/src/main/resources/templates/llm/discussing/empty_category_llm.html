@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<h4>Неизвестна/не указана Категория</h4>
+<form th:action="@{/tasks}" th:object="${task}" method="get">
+    <div class="parent">
+        <br>
+        <div class="child">
+            <form action="/tasks" method="get">
+                <button type="submit" id="tasksList">К Списку задач</button>
+            </form>
+        </div>
+    </div>
+
+</form>
+<style>
+    button{
+    width: 180px;
+
+    height: 45px;
+    border-radius: 10px;
+    fx-border-color:rgb(255,255,153);
+    }
+    .parent {
+    text-align: center;
+    border-radius: 10px;
+    margin: 15px;
+    padding: 10px;
+    }
+    .child{
+    float: left;
+    border-radius: 10px;
+    margin: 5px;
+    padding: 5px;
+
+    }
+</style>
+</body>
+</html>

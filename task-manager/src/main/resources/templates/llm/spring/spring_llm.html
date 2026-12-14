@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th = "http://www.thymeleaf.org" >
+<head >
+    <title >Пример</title >
+</head >
+<div class="parent" id="parentId">
+
+</div>
+<body>
+
+
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script th:inline = "javascript" >
+        // Значение из модели будет подставлено здесь
+        var node = [[${llmobject}]]; // Обратите внимание на внешние кавычки
+         const arrayOfLlmObj=null;
+        console.log(node.sentence);
+        const parentContainer = document.getElementById('parentId');
+         const childContainer1 =document.createElement('div');
+ parentContainer.appendChild(childContainer1);
+     const button= document.createElement('button');
+ button.textContent=node.sentence;
+ childContainer1.appendChild(button);
+ traverse(node);
+ 
+	    function traverse(node) {
+ if(node.wordsForQuery===''){
+   if(node.children.length!=0){
+ const childContainer1 =document.createElement('div');;
+ parentContainer.appendChild(childContainer1);
+    const input=  document.createElement('input');
+    childContainer1.appendChild(input);
+    input.addEventListener("keyup", function(event) {
+    if (event.key === 'Enter') {
+console.log('Клик по полю ввода:', event.target.value);
+const reply=event.target.value;
+  $.ajax({
+type: "GET",
+<!--  content-Type: text/html; charset=utf-8,   // для GET часто не нужен, но не мешает-->
+url: "/find/vector/query/reply",
+data: { value: reply },
+    dataType: 'json',
+// Формируем объект с параметром
+success: function(response) {
+  console.log("RESP: "+response.answer);
+addChildren();
+      },
+error: function(xhr, status, error) {
+  console.error("Ошибка:", error);
+}
+});};
+});
+ }} else {
+      if(node.children.length!=0)
+      {  addChildren(node);
+      const childContainer2 =document.createElement('div');
+      }
+ }}
+	    
+	    function addChildren(node){
+	    const childContainer2 =document.createElement('div');
+	     parentContainer.appendChild(childContainer2);
+	     console.log(node.children);
+       arrayOfLlmObj=node.children;
+       arrayOfLlmObj.forEach(node=>
+   { const button= document.createElement('button');
+     button.textContent=node.sentence;
+     childContainer2.appendChild(button);
+      button.addEventListener("click", function(event) {
+       traverse(node);
+       });});
+	    }
+	    
+	     function addChildren(){
+	    const childContainer2 =document.createElement('div');
+	     parentContainer.appendChild(childContainer2);
+      const arrayOfLlmObj=[[${listOfNodes}]];
+       arrayOfLlmObj.forEach(node=>
+   { const button= document.createElement('button');
+     button.textContent=node.sentence;
+     childContainer2.appendChild(button);
+      button.addEventListener("click", function(event) {
+       traverse(node);
+       });});
+	    }
+    </script >
+</body>
+</html >

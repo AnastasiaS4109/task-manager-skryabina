@@ -1,0 +1,92 @@
+<!DOCTYPE html<html>
+<head>
+    <meta charset="UTF-8"/>
+
+</head>
+<body>
+<div class="parent">
+    <div class="child">
+        <label>Выберите подразделение</label>
+    </div>
+
+    <div class="child">
+        <table id="departments_table" border="1px solid black;" width="550px">
+            <thead>
+            <tr>
+                <th>Идентификационный номер</th>
+                <th>Название</th>
+            </tr>
+            </thead>
+            <col width="50.0%">
+            <col width="50.0%">
+            <body>
+
+            <tr th:each="department : ${setOfDepartments}">
+
+                <td th:text="${department.name}"></td>
+                <td>
+                <form th:action="@{'/employee/change/department/'+${department.id}}">
+                    <button type="submit" id="choose" value="">Выбрать</button>
+                </form>
+                </td>
+            </tr>
+            </body>
+        </table>
+    </div>
+
+
+    <div class="child">
+        <form action="/start" method="get">
+            <button type="submit" id="">К Началу</button>
+        </form>
+    </div>
+
+    <style>
+
+        body {
+font-family: Tahoma, sans-serif, black;
+background-color: white;
+}
+.parent {
+   text-align: center;
+    border: 4px solid #B0C4DE;
+    border-radius: 10px;
+    margin: 15px;
+    padding: 10px;
+}
+.child{
+  border: 4px solid #B0C4DE;
+    border-radius: 10px;
+    margin: 5px;
+    padding: 5px;
+     color: black;
+     font-size: 16px;
+}
+
+     button {
+     width: 180px;
+     height: 40px;
+     border-radius: 10px;
+     fx-border-color:rgb(255,255,153);
+     font-size: 16px;
+     }
+     #choose{
+     width: 100px;
+     height: 20px;
+     border-radius: 10px;
+     fx-border-color:rgb(255,255,153);
+     font-size: 16px;
+     }
+
+
+     label {
+     color:black;
+     fx-border-color:rgb(255,255,153);
+     width:500px;
+     height=40px;
+     font-size: 16px;
+     }
+    </style>
+</div>
+</body>
+</html>

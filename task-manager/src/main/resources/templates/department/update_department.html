@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div class="parent">
+    <h1>Изменить подразделение</h1>
+    <div class="child2">
+        <form th:action="@{/updated/department/save}" th:object="${department}" method="post">
+            <div class="child">
+                <div class="child0">
+                    <label class="form-control" id="idL">Идентификационный номер</label>
+                </div>
+                <div class="child1">
+                    <input class="form-control" type="text" id="id" readonly th:field="*{id}"/>
+
+                </div>
+            </div>
+            <div class="child">
+                <div class="child0">
+                    <label class="form-control" id="nameL">Название</label>
+                </div>
+                <div class="child1">
+                    <input class="form-control" type="text" id="name" th:field="*{name}"/>
+                </div>
+            </div>
+
+            <div class="child">
+                <button type="submit" id="send">Сохранить</button>
+            </div>
+        </form>
+    </div>
+    <div class="child2">
+        <form action="/start" >
+            <button type="submit" >К началу</button>
+        </form>
+    </div>
+</div>
+
+<style>
+
+
+      body {
+     display: grid;
+font-family: Tahoma, sans-serif;
+    background-color: white;
+    }
+    .parent{
+    text-align: center;
+        border: 4px solid #B0C4DE;
+    border-radius: 10px;
+    margin: 25px;
+    padding: 10px;
+    position:relative;
+    }
+
+    .child{
+    margin: 10px;
+         border: 4px solid #B0C4DE;
+    border-radius: 10px;
+ padding: 12px 20px;
+    color: black;
+    position: relative;
+    top:50%;
+    left:0%;
+    }
+
+       .child0 {
+  display: inline-block;
+       border: 4px solid #B0C4DE;
+    border-radius: 10px;
+  padding: 12px 20px;
+  color: black;
+    height: 30px;
+  width: 300px;
+
+}
+    .child1 {
+  display: inline-block;
+       border: 4px solid #B0C4DE;
+    border-radius: 10px;
+  padding: 12px 20px;
+  color: black;
+    height: 30px;
+  width: 300px;
+ text-align: left;
+}
+ #idL{
+  width: 240px;
+}
+ #name, #id{
+  height: 25px;
+  width: 300px;
+  border-radius: 5px;
+}
+    #save, button {
+      width: 180px;
+     height: 40px;
+     border-radius: 10px;
+     fx-border-color:rgb(255,255,153);
+     font-size: 16px;
+}
+
+
+
+</style>
+
+</body>
+</html>

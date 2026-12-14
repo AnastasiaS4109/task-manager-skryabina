@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+</head>
+<body>
+<div class="parent">
+	<title>Cписок приемов</title>
+        <div class="child">
+            <table id="normal_patients_table" border="1px solid black;" width="500px">
+                <thead>
+                <tr>
+                    <th>Идентификационный номер</th>
+                    <th>Город</th>
+                    <th>Клиника</th>
+                    <th>Медицинское подразделение</th>
+                    <th>Идент. номер врача</th>
+                    <th>СНИЛС пациента</th>
+                    <th>Дата</th>
+                    <th>Время</th>
+                    <th>Оценка</th>
+                    <th>Изменить/Удалить</th>
+                </tr>
+                </thead>
+                <col width="10.0%">
+                <col width="10.0%">
+                <col width="10.0%">
+                <col width="10.0%">
+                <col width="10.0%">
+                <col width="10.0%">
+                <col width="10.0%">
+                <col width="10.0%">
+                <col width="10.0%">
+	               <col width="10.0%">
+                <body>
+
+                <tr th:each="appointment : ${setOfAppointmentsDto}">
+
+                    <td th:text="${appointment.id}">Идентификационный номер</td>
+                    <td th:text="${appointment.city}">Город</td>
+                    <td th:text="${appointment.hospital}">Клиника</td>
+                    <td th:text="${appointment.medicalDepartment}">Медицинское подразделение</td>
+                    <td th:text="${appointment.doctorId}">Идент. номер врача</td>
+                    <td th:text="${appointment.patientSnils}">СНИЛС пациента</td>
+                    <td th:text="${appointment.appointmentDate}">Дата</td>
+                    <td th:text="${appointment.appointmentTime}">Время</td>
+                    <td >Изменить/Удалить</td>
+                    <td>
+                        <a th:href="@{'/update/appointment/' + ${appointment.id}}">Изменить</a>&nbsp;&nbsp;
+
+                        &nbsp;&nbsp;
+                        <a th:href="@{'/delete/appointment/' + ${appointment.id}}">Удалить</a>
+                    </td>
+                </tr>
+                </body>
+            </table>
+        </div>
+        <div class="child">
+            <form action="/start">
+                <button type="submit" id="toStart">К Началу</button>
+            </form>
+        </div>
+        <style>
+            .parent {
+               flex-direction: column;
+        text-align: center;
+        position: relative;
+        margin: 8 px;
+            padding: 10px;
+            position:relative;
+            display: flex;
+          align-items: center;
+        }
+
+        .child {
+          align-items: center; /* Центрирование по вертикали */
+          margin: 5px;
+          text-align: center;
+         padding: 12px 20px;
+          border: 4px solid #B0C4DE;
+             border-radius: 10px;
+        }
+
+        .child1 {
+        display: inline-block;
+         padding: 12px 20px;
+          border: 4px solid #B0C4DE;
+             border-radius: 10px;
+        }
+             button, select, input {
+            width: 210px;
+            height: 28px;
+            border-radius: 10px;
+            fx-border-color:rgb(255,255,153);
+            font-size: 14px;
+            margin: 3px;
+            }
+
+            button:active {
+                    background-color: grey; /* Цвет при нажатии */
+                    transform: translateY(4px); /* Имитация нажатия (сдвиг вниз) */
+                }
+        </style>
+    </div>
+</div>
+</body>
+</html>

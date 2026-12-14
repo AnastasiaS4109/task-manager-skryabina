@@ -1,0 +1,1 @@
+create table taskmanager.llm_obj (id serial primary key  , question text, words_for_query text, sentence text, parent_id int,constraint fk_p_id foreign key (parent_id) references taskmanager.llm_obj(id)on delete  cascade);

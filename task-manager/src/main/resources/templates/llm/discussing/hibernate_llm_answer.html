@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div class="parent">
+    <div class="child">
+        <div class="parent">
+            <div class="child">
+                <div id="recommendation" th:text=="${recommendation}"></div>
+            </div>
+        </div>
+    </div>
+    <br>
+    <br>
+    <br>
+    <br>
+    <div class="child">
+        <form th:action="@{/tasks}"  method="get">
+            <button type="submit" id="tasksList">К Cписку задач</button>
+        </form>
+    </div>
+</div>
+
+<style>
+    .flex-inner {
+        display: flex;
+        flex-wrap: wrap;
+        list-style: none;
+        }
+
+        .flex-inner li {
+        margin-top: 10px;
+        }
+
+        .flex-inner {
+        flex-direction: column;
+        }
+
+        .flex-inner > li > label {
+        margin-left: 10px;
+        }
+
+        .flex-inner>li>input {
+        cursor: pointer;
+        }
+
+    .parent {
+       text-align: center;
+       border-radius: 10px;
+       margin: 15px;
+       padding: 10px;
+       }
+        .child{
+        float: center;
+       border-radius: 10px;
+       margin: 5px;
+       padding: 5px;
+       }
+    button{
+                       width: 180px;
+
+                       height: 45px;
+                       border-radius: 10px;
+                       fx-border-color:rgb(255,255,153);
+                       }
+</style>
+
+</body>
+</html>

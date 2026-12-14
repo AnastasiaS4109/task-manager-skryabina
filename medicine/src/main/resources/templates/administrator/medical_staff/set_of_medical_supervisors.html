@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <title>Cписок кураторов</title>
+</head>
+<body>
+<div class="parent">
+    <div align="center">
+        <div class="child">
+            <table id="medical_supervisors_table" border="1px solid black;" width=100%>
+                <thead>
+                <tr>
+                    <th>Наименование больницы</th>
+                    <th>Фамилия</th>
+                    <th>Имя</th>
+                    <th>Отчество</th>
+                    <th>Наименование медицинского отделения</th>
+                    <th>Позиция</th>
+                    <th>Оценка</th>
+                    <th>Телефон</th>
+                    <th>Изменить/Удалить</th>
+                </tr>
+                </thead>
+           
+                <body>
+
+                <tr th:each="medicalSupervisor : ${setOfMedicalSupervisors}">
+
+                    <td th:text="${medicalSupervisor.hospitalName}">Наименование больницы</td>
+                    <td th:text="${medicalSupervisor.surname}">Фамилия/td>
+                    <td th:text="${medicalSupervisor.name}">Имя/td>
+                    <td th:text="${medicalSupervisor.middleName}">Отчество/td>
+                    <td th:text="${medicalSupervisor.medicalDepartmentName}">Наименование медицинского отделения/td>
+                    <td th:text="${medicalSupervisor.position}">Позиция</td>
+                    <td th:text="${medicalSupervisor.rating}">Оценка</td>
+                    <td th:text="${medicalSupervisor.telephone}">Телефон</td>
+                    <td>
+                        <a th:href="@{'/update/medical/supervisor/' + ${medicalSupervisor.id}}">Изменить</a>&nbsp;&nbsp;
+                        <a th:href="@{'/delete/medical/supervisor/' + ${medicalSupervisor.id}}">Удалить</a>
+                    </td>
+                </tr>
+                </body>
+            </table>
+        </div>
+        <div class="child">
+            <form action="/administrator/functions">
+                <button type="submit" id="toStart">К Началу</button>
+            </form>
+        </div>
+        <style>
+            .parent {
+               flex-direction: column;
+        text-align: center;
+        position: relative;
+        margin: 8 px;
+            padding: 10px;
+            position:relative;
+            display: flex;
+          align-items: center;
+
+        }
+
+        .child {
+          align-items: center; /* Центрирование по вертикали */
+          margin: 5px;
+          text-align: center;
+         padding: 12px 20px;
+          border: 4px solid #B0C4DE;
+             border-radius: 10px;
+               width: 930px;
+        }
+
+        .child1 {
+        display: inline-block;
+         padding: 12px 20px;
+          border: 4px solid #B0C4DE;
+             border-radius: 10px;
+        }
+             button, select, input {
+            width: 210px;
+            height: 28px;
+            border-radius: 10px;
+            fx-border-color:rgb(255,255,153);
+            font-size: 14px;
+            margin: 3px;
+            }
+
+            button:active {
+                    background-color: grey; /* Цвет при нажатии */
+                    transform: translateY(4px); /* Имитация нажатия (сдвиг вниз) */
+                }
+
+    table {
+    width: 100%; /* Ширина таблицы */
+   }
+   td:nth-child(1) {
+    width: 12%; /* Ширина первой колонки */
+   }
+   td:nth-child(2) {
+    width: 9%; /* Ширина второй колонки */
+   }
+   td:nth-child(3) {
+    width: 9%; /* Ширина третей колонки */
+   }
+            td:nth-child(4) {
+    width: 9%; /* Ширина четвертой колонки */
+   }
+             td:nth-child(5) {
+    width: 15%; /* Ширина пятой колонки */
+   }
+     td:nth-child(6) {
+    width: 9%; /* Ширина шестой колонки */
+   }
+            td:nth-child(7) {
+    width: 9%; /* Ширина седьмой колонки */
+   }
+             td:nth-child(8) {
+    width: 9%; /* Ширина восьмой колонки */
+   }
+   td:nth-child(9) {
+      width: 9%; /* Ширина девятой колонки */
+   }
+  
+.long-text td {
+  word-wrap: break-word; /* Разрешаем переносить слова */
+}
+        </style>
+    </div>
+</div>
+
+</body>
+</html>

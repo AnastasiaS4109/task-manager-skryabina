@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+<div class="parent">
+    <h1>Дополнительная информация</h1>
+    <form th:action="@{/empinformation/update}" th:object="${empinformation}" method="post">
+        <div class="child">
+            <div class="child0">
+                <label class="form-control" id="idL">Идентификационный номер</label>
+            </div>
+            <div class="child0">
+                <input class="form-control" type="text" readonly id="id" th:field="*{id}">
+            </div>
+        </div>
+
+        <div class="child">
+            <div class="child0">
+                <label class="form-control" id="dateOfBirthL">Дата рождения</label>
+            </div>
+            <div class="child0">
+                <input type="date" class="form-control" id="dateOfBirth" name="datepicker"
+                       th:field="*{dateOfBirth}" access="false">
+            </div>
+        </div>
+        <div class="child">
+            <div class="child0">
+                <label class="form-control" id="citizenshipL">Гражданство</label>
+            </div>
+            <div class="child0">
+                <input class="form-control" type="text" id="citizenship" name="citizenship"
+                       th:field="*{citizenship}" access="false">
+            </div>
+        </div>
+        <div class="child">
+            <div class="child0">
+                <label class="form-control" id="addressL">Адрес</label>
+            </div>
+            <div class="child0">
+                <input class="form-control" type="text" id="address" name="address"
+                       th:field="*{address}" access="false">
+            </div>
+        </div>
+        <div class="child">
+            <div class="child0">
+                <label class="form-control" id="salaryL">Зарплата</label>
+            </div>
+            <div class="child0">
+                <input class="form-control" id="salary" name="salary"
+                       th:field="*{salary}" access="false">
+            </div>
+        </div>
+
+        <div class="child">
+            <button type="submit">Изменить</button>
+        </div>
+    </form>
+    <form th:action="@{/departments}" method="get">
+        <div class="child">
+            <button type="submit">К Подразделениям</button>
+        </div>
+    </form>
+    <form th:action="@{/empinformation/delete}" th:object="${empinformation}" method="post">
+        <div class="child">
+            <button type="submit">Удалить</button>
+        </div>
+    </form>
+    <form action="/start" method="get">
+        <div class="child">
+            <button type="submit" id="start">К Началу</button>
+        </div>
+    </form>
+</div>
+<style>
+    body {
+  display: grid;
+font-family: Tahoma, sans-serif;
+ background-color: white;
+ }
+ .parent{
+ text-align: center;
+     border: 4px solid #B0C4DE;
+ border-radius: 10px;
+ margin: 25px;
+ padding: 10px;
+ position:relative;
+ }
+
+ .child{
+ margin: 10px;
+      border: 4px solid #B0C4DE;
+ border-radius: 10px;
+padding: 12px 20px;
+ color: black;
+ position: relative;
+ top:50%;
+ left:0%;
+ }
+
+    .child0 {
+display: inline-block;
+    border: 4px solid #B0C4DE;
+ border-radius: 10px;
+padding: 12px 20px;
+color: black;
+ height: 30px;
+width: 270px;
+
+}
+
+
+
+#id, #dateOfBirth,#citizenship,#address,#salary{
+height: 25px;
+width: 250px;
+border-radius: 5px;
+}
+
+#idL, #dateOfBirthL,#citizenshipL,#addressL,#salaryL {
+height: 25px;
+width: 250px;
+text-align: right;
+font-size: 16px;
+}
+
+     button {
+   width: 180px;
+  height: 40px;
+  border-radius: 10px;
+  fx-border-color:rgb(255,255,153);
+  font-size: 16px;
+}
+</style>
+</body>
+</html>

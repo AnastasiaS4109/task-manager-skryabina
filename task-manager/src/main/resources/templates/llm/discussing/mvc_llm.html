@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+<form th:action="@{/send/mvc/discussion/answer}" method="post">
+    <div class="parent">
+        <div class="child">
+            <h4>MVC</h4>
+            <label>Инструменты View(web-страницы).Какая характеристика верна?</label>
+            <br>
+            <ul class="flex-inner">
+                <li>
+                    <input type="radio" value="dynamic" name="view" id="dynamic"/>
+                    <label for="dynamic">Cайт с часто обновляемым контентом, сложной функциоанальностью. Серверная
+                        обработка. Базы данных. Java.</label>
+                </li>
+                <li>
+                    <input type="radio" value="static" name="view" id="static"/>
+                    <label for="static">Нечастые обновления, важна скорость загрузки и безопасность</label>
+                </li>
+            </ul>
+        </div>
+        <div class="child">
+            <form action="@{/send/mvc/discussion/answer}" method="post">
+                <button type="send" id="send">Передать ответ</button>
+            </form>
+        </div>
+        <div class="child">
+            <form action="/tasks" method="get">
+                <button type="submit" id="tasksList">К Списку задач</button>
+            </form>
+        </div>
+    </div>
+</form>
+    <style>
+        .flex-inner {
+                display: flex;
+                flex-wrap: wrap;
+                list-style: none;
+                }
+
+                .flex-inner li {
+                margin-top: 10px;
+                }
+
+                .flex-inner {
+                flex-direction: column;
+                }
+
+                .flex-inner > li > label {
+                margin-left: 10px;
+                }
+
+                .flex-inner>li>input {
+                cursor: pointer;
+                }
+                  button{
+                                width: 180px;
+
+                                height: 45px;
+                                border-radius: 10px;
+                                fx-border-color:rgb(255,255,153);
+                                }
+                   .parent {
+                text-align: center;
+            <!--    border: 4px solid rgb(113, 187, 122);-->
+                border-radius: 10px;
+                margin: 15px;
+                padding: 10px;
+                }
+                 .child{
+            <!--    border: 4px solid rgb(255, 255, 99);-->
+                 float: center;
+                border-radius: 10px;
+                margin: 5px;
+                padding: 5px;
+            <!--    color: rgb(256, 256, 256, 0.8);-->
+                }
+    </style>
+
+</body>
+</html>

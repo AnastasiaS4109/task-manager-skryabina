@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html xmlns:th = "http://www.thymeleaf.org" >
+
+<body >
+<div class = "parent" >
+    <h1 >Добавить Прием</h1 >
+        <form method = "post" th:action = "@{/save/administrator/appointment}" th:object = "${appointmentDto}" >
+            <div class = "child" >
+                <div class = "child0" >
+                    <label class = "form-control" id = "cityL" >Город</label >
+                </div >
+                <div class = "child1" >
+                    <select class = "cities" id = "citieS" name = "citieS" th:field = "*{city}" >
+                        <option th:each = "city : ${setOfCities}" th:text = "${city}"
+                                th:value = "${city}" ></option >
+                    </select >
+                </div >
+            </div >
+            <div class = "child" >
+                <div class = "child0" >
+                    <label class = "form-control" id = "hospitalL" >Больница</label >
+                </div >
+                <div class = "child1" >
+                    <select class = "hospitals" id = "hospitalS" name = "hospitalS" th:field = "*{hospital}" >
+
+                    </select >
+                </div >
+            </div >
+            <div class = "child" >
+                <div class = "child0" >
+                    <label class = "form-control" id = "departmentL" >Подразделение</label >
+                </div >
+                <div class = "child1" >
+                    <select class = "medicalDepartments" id = "medicalDepartmentS" name = "medicalDepartmentS"
+                            th:field = "*{medicalDepartment}" >
+                        <option th:each = "medicalDepartment: ${setOfMedicalDepartments}"
+                                th:text = "${medicalDepartment}"
+                                th:value = "${medicalDepartment}" ></option >
+                    </select >
+                </div >
+            </div >
+            <div class = "childForTable" >
+                <div class = "child0" >
+                    <label class = "form-control" id = "doctorL" >Врач</label >
+                </div >
+                <div class = "childT" >
+                    <table id = "myTable" >
+                        <tbody id = "table-body" >
+                  
+                        </tbody >
+                    </table >
+                </div >
+            </div >
+	      
+            <div class = "child" >
+                <div class = "child0" >
+                    <label class = "form-control" id = "patientL" >Пациент</label >
+                </div >
+	            <div class = "childI" >
+                     <input class = "form-control" id = "snilsNr" th:value = "*{patientSnils}" type = "text" />
+                     <button id = "patientFIO" type = "button" ></button >
+                </div >
+            </div >
+           
+            <div class = "child" >
+                <div class = "child0" >
+                    <label class = "form-control" id = "dateL" >Дата приема</label >
+                </div >
+                <div class = "child1" >
+                    <input access = "false" class = "form-control" id = "appointmentDate" name = "datepicker"
+                           th:field = "*{appointmentDate}"
+                           type = "date" >
+                    <script >
+                        const today = new Date().toISOString().split('T')[0];
+                        document.getElementById('appointmentDate').setAttribute('min', today);
+                        document.getElementById('appointmentDate').setAttribute('max', today+7);
+                    </script >
+                </div >
+                <div class = "child0" >
+                    <label class = "form-control" id = "timeL" >Время приема</label >
+                </div >
+                <div class = "child1" >
+                    <select class = "timeIntervals" id = "timeS" name = "timeIntervalsS"
+                            th:field = "*{appointmentTime}" >
+                        <option th:each = "time : ${setOfTimeIntervals}" th:text = "${time}"
+                                th:value = "${time}" ></option >
+                    </select >
+                </div >
+
+            </div >
+            <div class = "child3" >
+                <button id = "save" >Сохранить</button >
+            </div >
+	        
+        </form >
+	
+        <form action = "/start/med" >
+	          <div class = "child3" >
+            <button id = "start" >К Старту</button >
+    </div >
+        </form >
+
+    </div >
+
+
+<script src = "https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js" ></script >
+<script th:inline = "javascript" >
+ var medicalDepartment=null;
+     var city=null;
+   var hospital=null;
+ var doctorId=null;
+  var patientSnils=null;
+  var appointmentDate=null;
+  var appointmentTime=null;
+   var setOfHospitals =null;
+  
+  	
+    const selectCity = document.getElementById('citieS');
+    const selectMedicalDepartment = document.getElementById('medicalDepartmentS');
+    const selectHospital = document.getElementById('hospitalS');
+     var table =null;
+      const tableDoctorsContainer = document.getElementById('table-body');
+     const inputPatientSnilsNr=document.getElementById('snilsNr');
+    const buttonPatientFio=document.getElementById('patientFIO');
+   const selectAppointmentDate = document.getElementById('appointmentDate');
+    const selectTime = document.getElementById('timeS');
+    const buttonSave=  document.getElementById('save');
+        
+       selectCity.addEventListener('change', handleChangeCity);
+      selectMedicalDepartment.addEventListener('change', handleChangeMedicalDepartment);
+      inputPatientSnilsNr.value="Введите, пжст, № Снилс";
+	inputPatientSnilsNr.addEventListener('focus', handleFocusSnils);
+	inputPatientSnilsNr.addEventListener('keyup', handleKeyUpInsertSnils);
+      selectAppointmentDate.addEventListener('change',  handleChangeAppointmentDate);
+    buttonSave.disabled=true;
+     
+     function handleChangeCity(e){
+      if(e.target.value.startsWith('Москва')){
+       console.log(e.target.value);
+     setOfHospitals = [[${setOfHospitalsMoskva}]];
+      }
+      else if (e.target.value.startsWith('Санкт-Петербург')){
+       setOfHospitals = [[${setOfHospitalsStPetersburg}]];
+    }else if (e.target.value.startsWith('Самара')){
+       setOfHospitals = [[${setOfHospitalsSamara}]];
+    }else if (e.target.value.startsWith('Нижний Новгород')){
+       setOfHospitals = [[${setOfHospitalsNizhnyNovgorod}]];
+    }
+    selectHospital.replaceChildren();
+    setOfHospitals.forEach(text => {
+        const option = document.createElement('option');
+        option.value = text;
+        option.text = text;
+        selectHospital.appendChild(option);
+    });
+    };
+    
+    
+     function handleChangeMedicalDepartment(e){
+       var selectedHospitalAndMedicalDepartment = [];
+       var postData = null;
+       hospital = selectHospital.value;
+       console.log("Selected hospital: "+hospital);
+       medicalDepartment = selectMedicalDepartment.value;
+       console.log("Selected medicalDepartment: "+medicalDepartment);
+       selectedHospitalAndMedicalDepartment= [hospital,medicalDepartment];
+       postData = JSON.stringify({ stringArray:selectedHospitalAndMedicalDepartment });
+       if(hospital!=null&&medicalDepartment!=null){
+       console.log("Postdata: "+postData);
+       $.ajax({
+       type: "GET",
+       url: "/define/doctors/list",
+        dataType: 'json',
+       data: { value: postData},
+       success: function(response) {
+       console.log("RESPONSE_Doctors: "+response.array);
+       const arrayOfDoctorsDto = JSON.parse(response.array);
+        tableDoctorsContainer.replaceChildren();
+        table = document.createElement('table');
+       table.border = '1';
+       let rows = table.rows;
+       for (let i = rows.length - 1; i >= 0; i--) {
+       table.deleteRow(i);
+       }
+       const th1 = document.createElement('th');
+       th1.textContent = "Выбрать";
+       table.appendChild(th1);
+       const th2 = document.createElement('th');
+       th2.textContent = "№";
+       table.appendChild(th2);
+       const th3 = document.createElement('th');
+       th3.textContent = "Фамилия";
+       table.appendChild(th3);
+       const th4 = document.createElement('th');
+       th4.textContent = "Имя";
+       table.appendChild(th4);
+       const th5 = document.createElement('th');
+       th5.textContent = "Отчество";
+       table.appendChild(th5);
+       const th6 = document.createElement('th');
+       th6.textContent = "Клиника";
+       table.appendChild(th6);
+       const th7 = document.createElement('th');
+       th7.textContent = "Подразделение";
+       table.appendChild(th7);
+       const th8 = document.createElement('th');
+       th8.textContent = "Позиция";
+       table.appendChild(th8);
+       const th9 = document.createElement('th');
+       th9.textContent = "Специализация";
+       table.appendChild(th9);
+       const th10 = document.createElement('th');
+       th10.textContent = "Рейтинг";
+       table.appendChild(th10);
+       document.getElementById('table-body').appendChild(table);
+       
+       arrayOfDoctorsDto.forEach(d => {
+       const tr = document.createElement('tr');
+       const checkboxCell = document.createElement('td');
+       const checkbox = document.createElement('input');
+       checkbox.type = 'checkbox';
+       checkbox.name = 'option';
+       checkbox.checked = d.selected || false; // Если в данных есть поле selected — используем его значение
+       checkboxCell.appendChild(checkbox);
+       tr.appendChild(checkboxCell);
+       Object.values(d).forEach(value => {
+       const td = document.createElement('td');
+       td.textContent = value;
+       tr.appendChild(td);
+       });
+       table.appendChild(tr);});
+
+       document.querySelectorAll('input[type="checkbox"][name="option"]').forEach(checkbox => {
+       checkbox.addEventListener('click', function() {
+       if (this.checked) {
+         document.querySelectorAll('input[type="checkbox"][name="option"]').forEach(other => {
+          if (other !== this) {
+            other.checked = false;
+          }
+        });
+        var row = checkbox.parentNode.parentNode;
+      console.log("Checkbox checked"+row.innerHTML);
+		console.log("Строка:", row);
+  console.log("Содержимое:", row.textContent); // или row.innerHTML
+  var cells = row.getElementsByTagName('td');
+  doctorId=cells[1].textContent;
+  console.log("Doctor_id: "+doctorId);
+  console.log(doctorId);
+};
+       });
+});
+       },
+       error: function(xhr, status, error) {
+       console.error("Ошибка:", error);
+       }
+       });
+       }}
+
+ function handleFocusSnils(e){
+  if (this.value === 'Введите, пжст, № Снилс') {
+       this.value = '';
+   }
+}
+
+function handleKeyUpInsertSnils(e){
+var snils=e.target.value;
+patientSnils=snils;
+console.log("PATIENT____SNILS::::"+patientSnils);
+$.ajax({
+type: "GET",
+url: "/find/patient/by/snils",
+data: { value: snils },
+ dataType: 'json',
+success: function(response) {
+console.log("RESP: "+response.patient);
+buttonPatientFio.textContent = `${response.patientSurname}`+' '
+ +`${response.patientName}`+' ' +`${response.patientMiddleName}`;
+},
+error: function(xhr, status, error) {
+console.error("Ошибка:", error);
+}
+});
+}
+
+function handleChangeAppointmentDate(){
+console.log("Change Appointment date");
+appointmentDate=selectApointmentDate.value;
+console.log("Appointment date: "+ appointmentDate);
+var attributes= [medicalDepartment,hospital,doctorId,appointmentDate];
+console.log(medicalDepartment+" "+hospital+" "+doctorId+" "+appointmentDate)
+verifyAttributes();
+var appointmentAttributes = JSON.stringify({ stringArray:attributes });
+
+$.ajax({
+type: "GET",
+url: "/define/appointment/time",
+    data: { value: appointmentAttributes},
+     dataType: 'json',
+    success: function(response) {
+    console.log("RESPONSE_Time: "+response.array);
+    const timeIntervals = JSON.parse(response.array);
+   var setOfTimes =timeIntervals;
+  
+   selectTime.replaceChildren();
+    setOfTimes.forEach(t=> {
+       const option = document.createElement('option');
+       option.value = t.time;
+       option.text = t.time;
+       selectTime.appendChild(option);
+    });
+    selectTime.addEventListener('click', handleClickTime);
+    }, error: function(xhr, status, error) {
+console.error("Ошибка:", error);
+}
+});
+}
+
+function handleClickTime(e){
+appointmentTime= selectTime.value;
+if(verifyAttributes()&&verifyAppointmentTime()) {
+    buttonSave.disabled=false;}
+}
+function verifyAttributes(){
+	var ret=false;
+if(medicalDepartment===null){
+    alert("Поле 'Медицинское подразделение' не заполнено!");
+      return ret;
+    }
+      else if(hospital===null){
+    alert("Поле 'Клиника' не заполнено!");
+      return ret;
+    }
+     else if(patientSnils===null){
+    alert("Поле 'Снилс' не заполнено!");
+      return ret;
+    }
+          else if(doctorId===null){
+    alert("Врач не выбран!");
+      return ret;
+    }
+    else if(appointmentDate===null){
+    alert("'Дата приема' не выбрана!");
+      return ret;
+    }
+    console.log("SEND_TRUE!!!!");
+    ret=true;
+    return ret;
+	}
+	
+	function verifyAppointmentTime(){
+	if(appointmentTime===null){
+    alert("Поле 'Время приема' не заполнено!");return false;
+} else return true;
+	}
+
+
+
+
+</script >
+
+<style >
+    body {
+     display: grid;
+font-family: Tahoma, sans-serif;
+    background-color: white;
+    }
+    .parent{
+    text-align: left;
+    border: 4px solid #B0C4DE;
+    border-radius: 10px;
+    margin: 20px;
+    padding: 20px 20px;;
+    position:relative;
+    }
+
+    .child{
+      display: flex;
+    margin: 20px;
+         border: 4px solid #B0C4DE;
+    border-radius: 10px;
+ padding: 20px 20px 20px 20px;
+    color: black;
+    text-align: center;
+ justify-content: left;
+   width: 1350px;
+       height: 75px;
+    }
+.childForTable{
+      display: flex;
+    margin: 20px;
+         border: 4px solid #B0C4DE;
+    border-radius: 10px;
+ padding: 10px 10px;
+    color: black;
+    text-align: center;
+ justify-content: left;
+   width: 1350px;
+       height: 400px;
+    }
+
+       .child0 {
+       border: 4px solid #B0C4DE;
+    border-radius: 10px;
+  padding: 8px 8px 8px 8px;
+  color: black;
+    height: 40px;
+  width: 240px;
+   justify-content: left;
+   text-align: center;
+   margin:20px;
+    width: 1350px;
+
+}
+    .child1 {
+       border: 4px solid #B0C4DE;
+    border-radius: 10px;
+  padding: 8px 8px;
+  color: black;
+    height: 40px;
+  width: 1350px;
+  justify-content: left;
+ text-align: center;
+    margin: 20px;
+}
+ .childI {
+       border: 4px solid #B0C4DE;
+    border-radius: 10px;
+  padding: 8px 8px;
+  color: black;
+    height: 40px;
+  width: 1350px;
+ text-align: center;
+    margin: 20px;
+  align-items:center;
+     display: inline-block;
+}
+    .childT {
+       border: 4px solid #B0C4DE;
+    border-radius: 10px;
+  padding: 8px 8px;
+  color: black;
+    height: 350px;
+  width: 1350px;
+  justify-content: left;
+ text-align: center;
+    margin: 20px;
+}
+  .child3{
+    text-align: center;
+ justify-content: center;
+    border-radius: 10px;
+ display: inline-block;
+  border: 4px solid #B0C4DE;
+  margin: 20px;
+   padding: 10px 10px;
+    height: 55px;
+    width: 1350px;
+    }
+button {
+      width: 180px;
+     height: 40px;
+     border-radius: 10px;
+     fx-border-color:rgb(255,255,153);
+     font-size: 16px;
+       margin: 10px;
+}
+
+  #citieS, #hospitalS,#patientS, #medicalDepartmentS  {
+  height: 30px;
+  width: 450px;
+  border-radius: 10px;
+    text-align: center;
+}
+#patientL, #doctorL {
+  width: 150px;
+ }
+#dateL, #timeL {
+  height: 30px;
+  width: 350px;
+  border-radius: 10px;
+    text-align: center;}
+
+
+#appointmentDate, #timeS {
+  height: 30px;
+  width: 200px;
+  border-radius: 10px;
+    text-align: center;}
+    
+  #snilsNr {
+  height: 20px;
+  width: 200px;
+  border-radius: 10px;
+    text-align: center;
+}
+  #patientFIO {
+  height: 30px;
+  width: 400px;
+  border-radius: 10px;
+    text-align: center;
+}
+
+</style >
+</body >
+</html >

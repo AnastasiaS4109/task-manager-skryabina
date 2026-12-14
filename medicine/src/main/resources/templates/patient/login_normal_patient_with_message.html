@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div class="parent">
+    <h1>Вход</h1>
+    <div class="child">
+        <form th:action="@{/verify/normal/patient}" th:object="${snils}" method="post">
+            <div class="child0">
+                <div class="child1">
+                    <label class="form-control" id="nameL">Введите, пожалуйста, № СНИЛС</label>
+                </div>
+                <div class="child1">
+                    <input  class="form-control" type="text" name="snils" th:object="${snils}"/>
+                </div>
+            </div>
+            <div class="child0">
+                <div class="child1">
+                    <button type="submit" id="next">Далее</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    alert("Указанного СНИЛС нет в базе! Введите, пожалуйста, № СНИЛС заново");
+</script>
+<style>
+    .parent {
+text-align: center;
+ position:relative;
+}
+.child {
+text-align: center;
+ margin: 10px;
+ padding: 12px 20px;
+
+}
+.child0 {
+text-align: center;
+ margin: 10px;
+ padding: 12px 20px;
+ display: inline-block;
+ justify-content: center;
+ display: flex;
+
+}
+.child1 {
+ margin: 10px;
+text-align: center;
+
+}
+
+
+ input{
+                        width: 100px;
+                        height: 15px;
+                        border-radius: 10px;
+                        fx-border-color:rgb(255,255,153);
+                        padding: 12px 20px;
+                        font-size: 16px;
+                        }
+      button{
+                        width: 100px;
+                        height: 45px;
+                        border-radius: 10px;
+                        fx-border-color:rgb(255,255,153);
+                        padding: 12px 20px;
+                        text-align: center;
+                        }
+    label {
+  height: 45px;
+   padding: 12px 20px
+  width: 130px;
+   text-align: center;
+}
+</style>
+</body>
+</html>
+

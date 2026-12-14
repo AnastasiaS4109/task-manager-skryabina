@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+<div class="parent">
+    <h1>Добавить нового сотрудника</h1>
+
+    <form th:action="@{/empinformation/add}" th:object="${employee}" method="post">
+        <div class="child">
+            <div class="child0">
+                <label class="form-control" id="nameL">Имя</label>
+            </div>
+            <div class="child1">
+                <input class="form-control" type="text" id="name" th:field="*{name}"/>
+            </div>
+        </div>
+        <div class="child">
+            <div class="child0">
+                <label class="form-control" id="middle_nameL">Отчество</label>
+            </div>
+            <div class="child1">
+                <input class="form-control" type="text" id="middle_name" th:field="*{middleName}"/>
+            </div>
+        </div>
+        <div class="child">
+            <div class="child0">
+                <label class="form-control" id="surnameL">Фамилия</label>
+            </div>
+            <div class="child1">
+                <input class="form-control" type="text" id="surname" th:field="*{surname}"/>
+            </div>
+        </div>
+        <div class="child">
+            <div class="child0">
+                <label class="form-control" id="positionL">Должность</label>
+            </div>
+            <div class="child1">
+                <input class="form-control" type="text" id="position" th:field="*{position}"/>
+            </div>
+        </div>
+        <div class="child">
+            <input type="submit" id="save" value="Сохранить"></input>
+        </div>
+    </form>
+    <form action="/start" method="get">
+        <div class="child">
+            <button type="submit" id="toStart">К Началу</button>
+        </div>
+    </form>
+</div>
+
+
+<style>
+    body {
+     display: grid;
+font-family: Tahoma, sans-serif;
+    background-color: white;
+    }
+    .parent{
+    text-align: center;
+        border: 4px solid #B0C4DE;
+    border-radius: 10px;
+    margin: 25px;
+    padding: 10px;
+    position:relative;
+    }
+
+    .child{
+    margin: 10px;
+         border: 4px solid #B0C4DE;
+    border-radius: 10px;
+ padding: 12px 20px;
+    color: black;
+    position: relative;
+    top:50%;
+    left:0%;
+    }
+
+       .child0 {
+  display: inline-block;
+       border: 4px solid #B0C4DE;
+    border-radius: 10px;
+  padding: 12px 20px;
+  color: black;
+    height: 30px;
+  width: 135px;
+
+}
+    .child1 {
+  display: inline-block;
+       border: 4px solid #B0C4DE;
+    border-radius: 10px;
+  padding: 12px 20px;
+  color: black;
+    height: 30px;
+  width: 1110px;
+ text-align: left;
+}
+
+
+ #name, #middle_name, #surname, #position{
+  height: 25px;
+  width: 220px;
+  border-radius: 5px;
+}
+
+  #description{
+  height: 25px;
+  width: 600px;
+  border-radius: 5px;
+}
+   #priority, #status,  #creationDate, #term, #category {
+  height: 25px;
+  width: 120px;
+  border-radius: 5px;
+}
+#nameL, #descriptionL, #priorityL, #stateL,  #creationDateL, #termL, #categoryL {
+  height: 25px;
+  width: 130px;
+   text-align: right;
+   font-size: 16px;
+}
+
+        #save, button {
+      width: 180px;
+     height: 40px;
+     border-radius: 10px;
+     fx-border-color:rgb(255,255,153);
+     font-size: 16px;
+}
+
+
+</style>
+</body>
+</html>

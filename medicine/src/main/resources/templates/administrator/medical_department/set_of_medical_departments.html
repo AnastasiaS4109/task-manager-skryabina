@@ -1,0 +1,110 @@
+				<!DOCTYPE html>
+				<html xmlns="http://www.w3.org/1999/xhtml"
+				  xmlns:th="http://www.thymeleaf.org">
+				<head>
+				<meta charset="utf-8"/>
+				</head>
+				<body>
+				<div class="parent">
+				<title>Cписок медицинских отделений</title>
+	
+				    <div class="child">
+				        <table id="medical_departments_table" border="1px solid black;" width=100%>
+				            <thead>
+				            <tr>
+				                <th style="width: 7%;">Идентификационный номер</th>
+				                <th style="width: 11%;">Наименование</th>
+				                <th style="width: 11%;">Услуга</th>
+				                <th style="width: 60%;" colspan="5">Ключевые слова</th>
+				                <th style="width: 11%;" colspan="1">Изменить/Удалить</th>
+				            </tr>
+				            </thead>
+				
+				            <body>
+				
+				            <tr th:each="medicalDepartment : ${setOfMedicalDepartments}">
+				
+				                <td th:text="${medicalDepartment.id}">Идентификационный номер</td>
+				                <td th:text="${medicalDepartment.name}">Наименование</td>
+				                <td th:text="${medicalDepartment.service}">Услуга</td>
+				                <td th:each="keyword : ${medicalDepartment.keywords}">
+				                    <span th:text="${keyword}"></span>
+				                </td>
+				                <td>
+				                    <a th:href="@{'/update/medical/department/' + ${medicalDepartment.id}}">Изменить</a>&nbsp;&nbsp;
+				                    <a th:href="@{'/delete/medical/department/' + ${medicalDepartment.id}}">Удалить</a>
+				                    </td>
+				            </tr>
+				            </body>
+				        </table>
+				    </div>
+				    <div class="child">
+				        <form action="/start">
+				            <button type="submit" id="toStart">К Началу</button>
+				        </form>
+				    </div>
+				    <style>
+				        .parent {
+				
+				            border: 4px solid #B0C4DE;
+				    text-align: center;
+
+				    margin: 15px;
+				       border-radius: 10px;
+				    padding: 10px;
+
+				
+				    }
+				
+				    .child {
+				     margin: 5px;
+				      padding: 5px;
+				      border: 4px solid #B0C4DE;
+				         border-radius: 10px;
+				           width: 1200px;
+				                color: black;
+				 font-size: 16px;
+				    }
+				
+				    .parent {
+				text-align: center;
+				border: 4px solid #B0C4DE;
+				border-radius: 10px;
+				margin: 15px;
+				padding: 10px;
+				}
+				.child{
+				border: 4px solid #B0C4DE;
+				border-radius: 10px;
+				margin: 5px;
+				padding: 5px;
+				 color: black;
+				 font-size: 16px;
+				}
+							
+				         button, select, input {
+				        width: 210px;
+				        height: 28px;
+				        border-radius: 10px;
+				        fx-border-color:rgb(255,255,153);
+				        font-size: 14px;
+				        margin: 3px;
+				        }
+				        button:active {
+				                background-color: grey; /* Цвет при нажатии */
+				                transform: translateY(4px); /* Имитация нажатия (сдвиг вниз) */
+				            }
+				table {
+				width: 1000px; /* Ширина таблицы */
+				}
+		
+				.long-text td {
+				word-wrap: break-word; /* Разрешаем переносить слова */
+				}
+				
+				
+				    </style>
+				</div>
+				</div>
+				</body>
+				</html>

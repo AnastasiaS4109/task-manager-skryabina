@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<div class="parent">
+    <div class="child">
+        <div class="child1">
+            <form action="/add/hospital">
+                <button id="addHospital">Добавить Медицинскую Организацию</button>
+            </form>
+        </div>
+        <div class="child1">
+            <form action="/list/hospitals">
+                <button id="updateHospital">Изменить Медицинскую Организацию</button>
+            </form>
+        </div>
+        <div class="child1">
+            <form action="/list/hospitals">
+                <button id="deleteHospital">Удалить Медицинскую Организацию</button>
+            </form>
+        </div>
+    </div>
+    <div class="child">
+        <div class="child1">
+            <form action="/add/medical/department">
+                <button id="addMedicalDepartment">Добавить медицинское отделение</button>
+            </form>
+        </div>
+        <div class="child1">
+            <form action="/list/medical/departments">
+                <button id="changeMedicalDepartment">Изменить медицинское отделение</button>
+            </form>
+        </div>
+        <div class="child1">
+            <form action="/list/medical/departments">
+                <button id="deleteMedicalDepartment">Удалить медицинское отделение</button>
+            </form>
+        </div>
+    </div>
+    <div class="child">
+        <div class="child1">
+            <form action="/add/doctor">
+                <button id="addDoctor">Добавить врача</button>
+            </form>
+        </div>
+        <div class="child1">
+            <form action="/list/doctors">
+                <button id="changeDoctor">Изменить врача</button>
+            </form>
+        </div>
+        <div class="child1">
+            <form action="/list/doctors">
+                <button id="deleteDoctor">Удалить врача</button>
+            </form>
+        </div>
+    </div>
+    <div class="child">
+        <div class="child1">
+            <form action="/add/medical/supervisor">
+                <button id="addMedicalSupervisor">Добавить куратора</button>
+            </form>
+        </div>
+        <div class="child1">
+            <form action="/list/medical/supervisors">
+                <button id="changeMedicalSupervisor">Изменить куратора</button>
+            </form>
+        </div>
+        <div class="child1">
+            <form action="/list/medical/supervisors">
+                <button id="deleteMedicalSupervisor">Удалить куратора</button>
+            </form>
+        </div>
+    </div>
+    <div class="child">
+        <div class="child1">
+            <form action="/register/normal/patient">
+                <button id="addNormalPatient">Добавить пациента</button>
+            </form>
+        </div>
+        <div class="child1">
+            <form action="/list/patients">
+                <button id="changeNormalPatient">Изменить информацию о пациенте</button>
+            </form>
+        </div>
+        <div class="child1">
+            <form action="/list/patients">
+                <button id="deleteNormalPatient">Удалить информацию о пациенте</button>
+            </form>
+        </div>
+    </div>
+    <div class="child">
+        <div class="child1">
+            <form action="/add/medical/appointment">
+                <button id="addAppointment">Добавить прием</button>
+            </form>
+        </div>
+        <div class="child1">
+            <form action="/list/appointment">
+                <button id="changeAppointment">Изменить прием</button>
+            </form>
+        </div>
+        <div class="child1">
+            <form action="/list/appointment>">
+                <button id="deleteAppointment">Удалить прием</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="child">
+        <form action="/start/med">
+            <button id="start">К Старту</button>
+        </form>
+    </div>
+</div>
+<style>
+    .parent {
+text-align: center;
+ position:relative;
+  border: 4px solid #B0C4DE;
+      border-radius: 10px;
+}
+.child {
+text-align: center;
+ margin: 10px;
+ padding: 12px 20px;
+ justify-content: left;
+  border: 4px solid #B0C4DE;
+  border-radius: 10px;
+}
+    .child1 {
+     margin: 10px;
+    text-align: center;
+    border: 4px solid #B0C4DE;
+      display: inline-block;
+        border-radius: 10px;
+    }
+      button{
+                        width: 280px;
+                        height: 45px;
+                        border-radius: 10px;
+                        fx-border-color:rgb(255,255,153);
+                        padding: 12px 20px;
+                        }
+
+</style>
+</html>
